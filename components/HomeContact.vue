@@ -40,7 +40,7 @@ async function subscribe() {
 						<input v-model="website" class="contact__hidden" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 						<button class="contact__submit monospace" type="submit" :disabled="status === 'sending'">{{ status === 'sending' ? 'Joining…' : 'Join the waitlist' }}</button>
 					</form>
-					<p class="contact__message monospace" :class="{ 'contact__message--error': status === 'error' }" role="status">{{ message }}</p>
+					<p class="contact__message monospace" :class="`contact__message--${status}`" role="status">{{ message }}</p>
 					<p class="text-large" data-splitting>In the meantime, you can try a very early build through Apple’s TestFlight. For now it’s UI only, using sample data, so no real bitcoin is involved. If you have a question or just want to say hello, get in touch.</p>
 					<div class="contact__action">
 						<a :href="TESTFLIGHT_URL" class="contact__link text-large hover_effect" effect__fadeItem target="_blank" rel="noopener"><span>Join the Glid beta (TestFlight)</span></a>
@@ -127,6 +127,9 @@ async function subscribe() {
 		border: 0;
 		background: none;
 		color: var(--primarycolor);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: .3em;
 		cursor: pointer;
 
 		&:disabled {
@@ -141,8 +144,12 @@ async function subscribe() {
 		margin: .8em 0 2em;
 		color: var(--grey);
 
+		&--done {
+			color: var(--success);
+		}
+
 		&--error {
-			color: #ff8a80;
+			color: var(--error);
 		}
 	}
 

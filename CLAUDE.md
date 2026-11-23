@@ -40,7 +40,7 @@ This repository is public and part of Glid's open-source project, so this file i
   - `_variables.scss`: breakpoints `$break-s: 600px`, `$break-l: 1300px`. Import in components with `@use '~/assets/scss/variables' as *;`.
   - `typography.scss`: all type tokens and text classes (`.text-title`, `.text-large`, `.text-lead`, `.monospace`, …).
   - `layout.scss`: `.layout` grid (`__third` 33% / `__second` 66%, 3vw gutters), `.section` (+ `__grey`), `.block`, `.opacity__50`. Remove classes when the last use goes.
-  - `main.scss`: root tokens: colours (`--bgcolor`, `--grey`, `--primarycolor`, `--card`), `--radius` (small, e.g. nav pills), `--radius-l` (large cards), `--edge`.
+  - `main.scss`: root tokens: colours (`--bgcolor`, `--grey`, `--primarycolor`, `--card`, `--success` / `--error` for form feedback), `--radius` (small, e.g. nav pills), `--radius-l` (large cards), `--edge`.
 
 ## Code style
 
