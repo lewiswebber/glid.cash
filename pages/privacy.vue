@@ -23,7 +23,7 @@ useHead({
 			<div class="layout__third" aria-hidden="true" />
 			<article class="layout__second">
 				<h1>Privacy Policy</h1>
-				<p class="monospace opacity__50">Last updated: 17 November 2026</p>
+				<p class="monospace opacity__50">Last updated: 23 November 2026</p>
 				<p>
 					Glid is provided by STUD LONDON LTD ("we", "our", or "us"). This policy covers
 					glid.cash, the Glid iOS app currently available through TestFlight, and communications
@@ -88,24 +88,31 @@ useHead({
 					We use this to respond to enquiries and support requests. Please avoid including
 					sensitive wallet information in emails, screenshots, or TestFlight feedback.
 				</p>
+				<p>
+					If you join the waitlist on the website, we receive your email address and store it
+					in Notion, which we use to keep the list. We use it only to tell you about Glid, such as
+					when it launches, and you can ask us to remove it at any time.
+				</p>
 
 				<h2 class="monospace opacity__50">005. How We Use and Share Information</h2>
 				<p>
-					We use information to operate and secure the website, respond to messages, understand
+					We use information to operate and secure the website, respond to messages, tell waitlist members when Glid is ready, understand
 					website usage, and improve the app using beta feedback. Where applicable, we rely on
 					our legitimate interests in maintaining and improving Glid and responding to enquiries,
 					consent where required, and compliance with legal obligations.
 				</p>
 				<p>
-					We do not sell personal information. Website hosting, email, and analytics providers
-					may process website or correspondence data to provide their services. We may disclose
+					We do not sell personal information. Website hosting, email, analytics, and
+					sign-up list (Notion) providers may process website, sign-up, or correspondence data to
+					provide their services. We may disclose
 					information where required by law. The TestFlight information described above is
 					subject to Apple’s restrictions on sharing.
 				</p>
 
 				<h2 class="monospace opacity__50">006. Retention and Security</h2>
 				<p>
-					We keep correspondence and any beta feedback or diagnostic information we retain
+					We keep waitlist emails until you ask us to remove them or the waitlist closes. We keep
+					correspondence and any beta feedback or diagnostic information we retain
 					only as long as needed to respond to you, investigate issues, improve the beta, or
 					meet legal obligations. Apple controls retention within its TestFlight service.
 					You can contact us to request deletion of information we hold about you.

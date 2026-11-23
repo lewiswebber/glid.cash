@@ -9,10 +9,11 @@ const { $lenis, $scrollToSection } = useNuxtApp()
 // directly, from other pages via history state (handled in plugins/lenis.client.ts). The
 // href keeps /#id so opening in a new tab, or without JS, still lands on the section.
 const links = [
-	{ id: 'intro', label: 'About' },
-	{ id: 'design', label: 'Design' },
-	// Hidden on mobile to make room for the TestFlight pill.
-	{ id: 'contact', label: 'Contact', desktopOnly: true }
+	// About and Design are desktop only: on mobile the bar keeps just the two calls to
+	// action, the waitlist and TestFlight.
+	{ id: 'intro', label: 'About', desktopOnly: true },
+	{ id: 'design', label: 'Design', desktopOnly: true },
+	{ id: 'waitlist', label: 'Waitlist', mobileLabel: 'Join Waitlist' }
 ]
 
 // Plain left clicks only; modified clicks (new tab, etc.) keep the default.
@@ -46,7 +47,7 @@ function scrollHome(event) {
 				<img src="/logo.svg" width="131" height="62" alt="Glid">
 			</NuxtLink>
 			<div class="site-header__links">
-				<a v-for="link in links" :key="link.id" :href="`/#${link.id}`" class="hover_effect" :class="{ 'site-header__link--desktop': link.desktopOnly }" @click="goToSection($event, link.id)"><span>{{ link.label }}</span></a>
+				<a v-for="link in links" :key="link.id" :href="`/#${link.id}`" class="hover_effect" :class="{ 'site-header__link--desktop': link.desktopOnly }" @click="goToSection($event, link.id)"><span :class="{ 'site-header__label--desktop': link.mobileLabel }">{{ link.label }}</span><span v-if="link.mobileLabel" class="site-header__label--mobile">{{ link.mobileLabel }}</span></a>
 			</div>
 		</nav>
 		<a :href="TESTFLIGHT_URL" class="site-header__cta site-header__pill hover_effect" target="_blank" rel="noopener">
@@ -105,6 +106,12 @@ function scrollHome(event) {
 		justify-content: center;
 		gap: 1.2em;
 		padding-left: 1.92vw;
+		white-space: nowrap;
+	}
+
+	// A link's mobile label; the first <span> stays the desktop one (the hover scramble uses it).
+	&__label--mobile {
+		display: none;
 	}
 
 	&__cta {
@@ -142,8 +149,13 @@ function scrollHome(event) {
 			padding-left: 10px;
 		}
 
-		&__link--desktop {
+		&__link--desktop,
+		&__label--desktop {
 			display: none;
+		}
+
+		&__label--mobile {
+			display: inline;
 		}
 
 		&__cta {

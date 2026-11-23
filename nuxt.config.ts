@@ -17,6 +17,10 @@ export default defineNuxtConfig({
 	},
 	css: ['lenis/dist/lenis.css', '~/assets/scss/main.scss'],
 	runtimeConfig: {
+		// Server only, for the email sign-up (server/api/waitlist.post.ts). Set with
+		// NUXT_NOTION_TOKEN and NUXT_NOTION_DATABASE_ID in the host's environment.
+		notionToken: '',
+		notionDatabaseId: '',
 		public: {
 			siteUrl
 		}

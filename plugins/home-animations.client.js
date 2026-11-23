@@ -28,7 +28,8 @@ export default defineNuxtPlugin(() => {
 					const mobile = context.conditions.mobile
 					const scrub = mobile ? 0.5 : true
 					root.querySelectorAll('[effect__textFade]').forEach(el => {
-						gsap.fromTo(el.querySelectorAll('.word'), {
+						// Words and [effect__fadeItem] blocks (fields, links) fade in document order.
+						gsap.fromTo(el.querySelectorAll('.word, [effect__fadeItem]'), {
 							opacity: 0
 						}, {
 							ease: 'none',

@@ -1,22 +1,51 @@
 <script setup>
 import { TESTFLIGHT_URL } from '~/assets/content/links'
+
+// Waitlist sign-up, sent to server/api/waitlist.post.ts (which adds it to Notion).
+const email = ref('')
+const website = ref('') // hidden field that only bots fill in
+const status = ref('idle') // idle | sending | done | error
+const message = ref('')
+
+async function subscribe() {
+	if (status.value === 'sending') return
+	status.value = 'sending'
+	message.value = ''
+	try {
+		await $fetch('/api/waitlist', { method: 'POST', body: { email: email.value, website: website.value } })
+		status.value = 'done'
+		message.value = 'You’re on the waitlist. We’ll let you know when Glid is ready.'
+		email.value = ''
+	} catch (error) {
+		status.value = 'error'
+		message.value = error?.data?.statusMessage || 'Something went wrong. Please try again later.'
+	}
+}
 </script>
 
 <template>
-	<section class="section section__grey" aria-labelledby="contact-title">
-		<div class="contact" id="contact">
+	<section class="section section__grey" aria-labelledby="waitlist-title">
+		<div class="contact" id="waitlist">
 			<div class="layout">
 				<div class="layout__third monospace opacity__50">
-					<span class="block" data-splitting effect__titleRandom>03 / Contact</span>
+					<span class="block" data-splitting effect__titleRandom>03 / Waitlist</span>
 				</div>
 				<div class="contact__content layout__second" effect__textFade>
-					<h2 id="contact-title" class="contact__title text-title" data-splitting>Glid is Coming Soon.</h2>
+					<h2 id="waitlist-title" class="contact__title text-title" data-splitting>Glid is Coming Soon.</h2>
 					<p class="text-large" data-splitting>Most Bitcoin wallets are cold and technical, built for experts. So many people leave their bitcoin on exchanges, because holding it themselves feels risky and confusing. We’re making Glid to close that gap, with a wallet that’s pleasant to open and easy to understand.</p>
-					<p class="text-large" data-splitting>We’re getting the first version ready for iPhone, and you can try a very early build now through Apple’s TestFlight. For now it’s UI only, using sample data, so no real bitcoin is involved. If you’d like to join the beta, have a question, or just want to say hello, we’d love to hear from you.</p>
-				</div>
-				<div class="contact__action layout__second">
-					<a :href="TESTFLIGHT_URL" class="contact__link text-large hover_effect" target="_blank" rel="noopener"><span>Join the Glid beta (TestFlight)</span></a>
-					<a href="mailto:wbbr.co@gmail.com" class="contact__link text-large hover_effect"><span>Get in touch</span></a>
+					<p class="contact__highlight text-large" data-splitting>Join the waitlist and we’ll let you know as soon as it’s ready.</p>
+					<form class="contact__form" effect__fadeItem @submit.prevent="subscribe">
+						<label for="waitlist-email" class="contact__hidden">Email address</label>
+						<input id="waitlist-email" v-model="email" class="contact__input text-large" type="email" name="email" placeholder="Enter your email" autocomplete="email" required :disabled="status === 'sending'">
+						<input v-model="website" class="contact__hidden" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+						<button class="contact__submit monospace" type="submit" :disabled="status === 'sending'">{{ status === 'sending' ? 'Joining…' : 'Join the waitlist' }}</button>
+					</form>
+					<p class="contact__message monospace" :class="{ 'contact__message--error': status === 'error' }" role="status">{{ message }}</p>
+					<p class="text-large" data-splitting>In the meantime, you can try a very early build through Apple’s TestFlight. For now it’s UI only, using sample data, so no real bitcoin is involved. If you have a question or just want to say hello, get in touch.</p>
+					<div class="contact__action">
+						<a :href="TESTFLIGHT_URL" class="contact__link text-large hover_effect" effect__fadeItem target="_blank" rel="noopener"><span>Join the Glid beta (TestFlight)</span></a>
+						<a href="mailto:wbbr.co@gmail.com" class="contact__link text-large hover_effect" effect__fadeItem><span>Get in touch</span></a>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -46,17 +75,84 @@ import { TESTFLIGHT_URL } from '~/assets/content/links'
 		}
 	}
 
-	&__content .text-large {
+	&__content p.text-large {
 		margin-bottom: 1em;
 	}
 
-	// Sits under the copy in the right-hand column, one link per line.
+	&__highlight {
+		color: var(--primarycolor);
+	}
+
+	// One link per line under the copy.
 	&__action {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		gap: .5em;
-		margin-left: auto;
+	}
+
+	// Email field and button on one underlined line.
+	&__form {
+		display: flex;
+		align-items: center;
+		gap: 1em;
+		margin-top: 1em;
+		border-bottom: 1px solid rgb(255 255 255 / 30%);
+		transition: border-color .2s;
+
+		&:focus-within {
+			border-color: var(--primarycolor);
+		}
+	}
+
+	&__input {
+		flex: 1;
+		min-width: 0;
+		padding: .3em 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		color: var(--primarycolor);
+		font-family: inherit;
+		outline: none;
+
+		&::placeholder {
+			color: rgb(255 255 255 / 40%);
+		}
+	}
+
+	&__submit {
+		flex-shrink: 0;
+		padding: .6em 0;
+		border: 0;
+		background: none;
+		color: var(--primarycolor);
+		cursor: pointer;
+
+		&:disabled {
+			opacity: .5;
+			cursor: default;
+		}
+	}
+
+	// Reserves its line so the copy below doesn't jump when a message appears.
+	&__message {
+		min-height: 1.5em;
+		margin: .8em 0 2em;
+		color: var(--grey);
+
+		&--error {
+			color: #ff8a80;
+		}
+	}
+
+	&__hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 
 	&__link {
