@@ -21,7 +21,7 @@ Analytics destinations are configured in Google's tag interface.
 
 The website code is licensed under the [MIT License](LICENSE).
 Original images and Glid branding are not covered by the code licence;
-all rights to those assets are reserved by their owner. Third-party assets
+all rights to those assets are reserved by STUD LONDON LTD. Third-party assets
 retain their own licences, as listed below.
 
 ## Credits
