@@ -44,7 +44,7 @@ function scrollHome(event) {
 	<header class="site-header monospace">
 		<nav class="site-header__nav site-header__pill" aria-label="Main navigation">
 			<NuxtLink to="/" class="site-header__logo" aria-label="Glid homepage" @click="scrollHome">
-				<img src="/logo.svg" width="131" height="62" alt="Glid">
+				<img src="/logo.svg" width="159" height="72" alt="Glid">
 			</NuxtLink>
 			<div class="site-header__links">
 				<a v-for="link in links" :key="link.id" :href="`/#${link.id}`" class="hover_effect" :class="{ 'site-header__link--desktop': link.desktopOnly }" @click="goToSection($event, link.id)"><span :class="{ 'site-header__label--desktop': link.mobileLabel }">{{ link.label }}</span><span v-if="link.mobileLabel" class="site-header__label--mobile">{{ link.mobileLabel }}</span></a>
@@ -95,7 +95,7 @@ function scrollHome(event) {
 
 		img {
 			display: block;
-			width: max(3.77vw, 40px);
+			width: max(3.94vw, 42px); // wider than the old © logo so "glid" keeps its size
 			height: auto;
 		}
 	}
@@ -141,7 +141,7 @@ function scrollHome(event) {
 		}
 
 		&__logo img {
-			width: 52px;
+			width: 54px;
 		}
 
 		&__links {
