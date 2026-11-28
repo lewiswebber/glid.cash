@@ -23,7 +23,7 @@ useHead({
 			<div class="layout__third" aria-hidden="true" />
 			<article class="layout__second">
 				<h1>Terms & <br/>Conditions</h1>
-				<p class="monospace opacity__50">Last updated: 17 November 2026</p>
+				<p class="monospace opacity__50">Last updated: 28 November 2026</p>
 				<p>
 					These terms cover glid.cash and the current Glid iOS TestFlight prototype, provided
 					by STUD LONDON LTD ("we", "our", or "us"). Please read them before using the website
@@ -86,7 +86,8 @@ useHead({
 				<h2 class="monospace opacity__50">005. Ownership and Feedback</h2>
 				<p>
 					Rights in Glid’s name, branding, design, software, and website content belong to
-					STUD LONDON LTD or their respective owners. Permission to test the app does not
+					STUD LONDON LTD or their respective owners. “Glid” and the Glid logo are trademarks
+					of STUD LONDON LTD. Permission to test the app does not
 					transfer ownership of those materials. Where code or other materials are released
 					under a separate open-source or third-party licence, that licence governs those materials.
 				</p>
