@@ -45,14 +45,14 @@ const getItemStyle = index => ({
 <template>
 	<section class="section features-section">
 		<div class="features">
-			<!-- <div class="features__title layout">
+			<div class="features__title layout">
 				<div class="layout__third monospace opacity__50">
 					<span class="block" data-splitting effect__titleRandom>{{ contents.subtitle }}</span>
 				</div>
 				<div class="layout__second">
 					<h2 data-splitting effect__titleRandom><template v-for="(line, index) in contents.title.split('\n')" :key="index"><br v-if="index > 0">{{ line }}</template></h2>
 				</div>
-			</div> -->
+			</div>
 			<div class="features__items" :style="itemsStyle">
 				<article v-for="(content, index) in contents.contents" :id="`feature-${index + 1}`" :key="content.title" class="features__item" :style="getItemStyle(index)">
 					<div class="layout">

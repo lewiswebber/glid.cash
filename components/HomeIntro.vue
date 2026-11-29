@@ -7,7 +7,7 @@
 				</div>
 				<div class="intro__content layout__second" effect__textFade>
 					<h2 id="intro-title" class="intro__title text-title" data-splitting>Self-custody bitcoin with the calm of a modern money app.</h2>
-					<p class="text-large" data-splitting>Glid is an open-source Bitcoin wallet for iPhone, for people who earn and hold bitcoin and want it to feel as easy as the rest of their money.</p>
+					<p class="text-large" data-splitting>Glid is an open-code Bitcoin wallet for iPhone, for people who earn and hold bitcoin and want it to feel as easy as the rest of their money.</p>
 					<p class="text-large" data-splitting>Your keys stay on your phone. Nobody else holds your money, and nobody else can move it. Your first self-custody wallet should feel calm, with plain language and an easy way to back up.</p>
 					<p class="text-large" data-splitting>People look after what they feel they own. Your wallets, your colours, your names. Money you feel attached to is money you protect.</p>
 				</div>

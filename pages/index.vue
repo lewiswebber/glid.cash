@@ -1,6 +1,8 @@
 <script setup>
 import { design } from '~/assets/content/home'
 
+usePageSeo('/')
+
 const homepage = ref(null)
 const { $initHomeAnimations } = useNuxtApp()
 let cleanup
@@ -21,7 +23,7 @@ onBeforeUnmount(() => {
 			<HomeBanner3D />
 			<HomeIntro />
 			<Design :contents="design" id="design" />
-			<HomeContact />
+			<Waitlist :animate="false" />
 		</main>
 		<SiteFooter />
 	</div>

@@ -5,9 +5,9 @@ const route = useRoute()
 const router = useRouter()
 const { $lenis, $scrollToSection } = useNuxtApp()
 
-// Homepage sections. Clicks scroll there without adding a #hash to the URL: on the homepage
-// directly, from other pages via history state (handled in plugins/lenis.client.ts). The
-// href keeps /#id so opening in a new tab, or without JS, still lands on the section.
+// Waitlist is on every page; About and Design are on the homepage. Plain clicks
+// scroll without adding a hash, with cross-page targets passed through router state.
+// Real hrefs preserve section navigation in new tabs and without JavaScript.
 const links = [
 	// About and Design are desktop only: on mobile the bar keeps just the two calls to
 	// action, the waitlist and TestFlight.
@@ -22,7 +22,7 @@ const isPlainClick = event => event.button === 0 && !event.metaKey && !event.ctr
 function goToSection(event, id) {
 	if (!isPlainClick(event)) return
 	event.preventDefault()
-	if (route.path === '/') $scrollToSection(id)
+	if (route.path === '/' || id === 'waitlist') $scrollToSection(id)
 	else router.push({ path: '/', state: { section: id } })
 }
 
@@ -47,11 +47,12 @@ function scrollHome(event) {
 				<img src="/logo.svg" width="159" height="72" alt="Glid">
 			</NuxtLink>
 			<div class="site-header__links">
-				<a v-for="link in links" :key="link.id" :href="`/#${link.id}`" class="hover_effect" :class="{ 'site-header__link--desktop': link.desktopOnly }" @click="goToSection($event, link.id)"><span :class="{ 'site-header__label--desktop': link.mobileLabel }">{{ link.label }}</span><span v-if="link.mobileLabel" class="site-header__label--mobile">{{ link.mobileLabel }}</span></a>
+				<a v-for="link in links" :key="link.id" :href="link.id === 'waitlist' ? '#waitlist' : `/#${link.id}`" class="hover_effect" :class="{ 'site-header__link--desktop': link.desktopOnly }" @click="goToSection($event, link.id)"><span :class="{ 'site-header__label--desktop': link.mobileLabel }">{{ link.label }}</span><span v-if="link.mobileLabel" class="site-header__label--mobile">{{ link.mobileLabel }}</span></a>
 			</div>
 		</nav>
 		<a :href="TESTFLIGHT_URL" class="site-header__cta site-header__pill hover_effect" target="_blank" rel="noopener">
 			<span>TestFlight</span>
+			<img src="/img/arrow_ne.svg" class="site-header__cta-icon" width="24" height="24" alt="" aria-hidden="true">
 		</a>
 	</header>
 </template>
@@ -119,6 +120,15 @@ function scrollHome(event) {
 		justify-self: end;
 		justify-content: center;
 		min-width: 9.49vw;
+		gap: calc(0.5em + 0.96vw);
+		padding-right: 0.96vw;
+	}
+
+	&__cta-icon {
+		display: block;
+		flex-shrink: 0;
+		width: 1.25em;
+		height: 1.25em;
 	}
 
 	/* Mobile: one full-width bar along the bottom. */
@@ -161,6 +171,8 @@ function scrollHome(event) {
 		&__cta {
 			grid-column: 2;
 			min-width: 0;
+			gap: calc(0.5em + 7px);
+			padding-right: 7px;
 		}
 	}
 }

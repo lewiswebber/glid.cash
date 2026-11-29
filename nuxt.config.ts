@@ -1,6 +1,6 @@
-const siteUrl = 'https://glid.cash'
-const title = 'Glid — Non-custodial Bitcoin wallet for iOS'
-const description = 'Glid is a simple, beautifully designed non-custodial Bitcoin wallet for iOS. Coming soon.'
+import { siteUrl, seoPages, siteSchema, serializeSchema } from './utils/seo'
+
+const { title, description } = seoPages['/']
 // Match stud.house: production tracking by default, with an explicit override.
 const enableGtag = process.env.NUXT_PUBLIC_ENABLE_GTAG
 	? process.env.NUXT_PUBLIC_ENABLE_GTAG === 'true'
@@ -34,6 +34,9 @@ export default defineNuxtConfig({
 			viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
 			title,
 			meta: [{
+				name: 'robots',
+				content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+			}, {
 				name: 'description',
 				content: description
 			}, {
@@ -90,6 +93,9 @@ export default defineNuxtConfig({
 			}, {
 				name: 'twitter:image',
 				content: `${siteUrl}/og.jpg`
+			}, {
+				name: 'twitter:image:alt',
+				content: 'Glid — Bitcoin wallet for iPhone'
 			}],
 			link: [{
 				rel: 'canonical',
@@ -121,23 +127,19 @@ export default defineNuxtConfig({
 					src: 'https://www.googletagmanager.com/gtm.js?id=GTM-NLQTRHVK'
 				}] : []),
 				{
-				type: 'application/ld+json',
-				innerHTML: JSON.stringify({
-					'@context': 'https://schema.org',
-					'@type': 'MobileApplication',
-					name: 'Glid',
-					description,
-					url: siteUrl,
-					operatingSystem: 'iOS',
-					applicationCategory: 'FinanceApplication',
-					image: `${siteUrl}/icon-512.png`
-				})
-			}]
+					key: 'site-schema',
+					type: 'application/ld+json',
+					innerHTML: serializeSchema(siteSchema)
+				}
+			]
 		}
+	},
+	routeRules: {
+		'/api/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } }
 	},
 	nitro: {
 		prerender: {
-			routes: ['/', '/privacy', '/terms']
+			routes: Object.keys(seoPages)
 		}
 	}
 })

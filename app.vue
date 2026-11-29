@@ -1,4 +1,8 @@
+<script setup>
+const route = useRoute()
+</script>
+
 <template>
 	<NuxtPage />
-	<PlusGrid />
+	<PlusGrid v-if="route.name !== 'faqs'" />
 </template>

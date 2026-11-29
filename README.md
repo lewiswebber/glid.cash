@@ -1,6 +1,6 @@
 # glid.cash
 
-Landing page for Glid, a simple, beautifully designed non-custodial Bitcoin wallet for iOS.
+Landing page for Glid, a simple, beautifully designed open-code, non-custodial Bitcoin wallet for iOS.
 
 Nuxt 3 · Lenis · @nuxt/fonts (Geist Mono)
 
@@ -17,12 +17,30 @@ local development. Set `NUXT_PUBLIC_ENABLE_GTAG=true` or `false` before running
 Nuxt to override this (for static hosting, set it before `npm run generate`).
 Analytics destinations are configured in Google's tag interface.
 
+## SEO
+
+Page metadata and structured data are defined in `utils/seo.js` and applied with
+`usePageSeo`. The homepage describes the app, the FAQs schema uses the displayed
+answers, and every page references the shared website and publisher entities.
+Public discovery files are `public/robots.txt`, `public/sitemap.xml` and
+`public/llms.txt`. Keep all three aligned with new pages and product changes.
+
+Run `npm run build && npm run check:seo` to check the generated HTML and discovery
+files. After deployment, verify the live URLs and use Search Console to monitor
+indexing; these local checks do not establish search rankings or rich results.
+
 ## License
 
 The website code is licensed under the [MIT License](LICENSE).
 Original images and Glid branding are not covered by the code licence;
 all rights to those assets are reserved by STUD LONDON LTD. Third-party assets
 retain their own licences, as listed below.
+
+The Glid iPhone app is a separate project licensed under Creative Commons
+Attribution-NonCommercial 4.0 (CC BY-NC 4.0). Its code is intended to be public
+for inspection and auditing, with reuse subject to attribution and non-commercial
+terms. The app licence excludes the Glid name and logo; forks must use another
+name and logo. Third-party app components retain their own licences.
 
 ## Credits
 

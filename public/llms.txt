@@ -1,0 +1,24 @@
+# Glid
+
+> Glid is an open-code, self-custody Bitcoin wallet being built for iPhone by STUD LONDON LTD. The current TestFlight build is an interface prototype using sample data. The working wallet is still in development.
+
+## Current product
+
+The current prototype does not connect to the Bitcoin network or send real transactions. Wallets, balances, transactions, prices and fees are sample data. Wallet creation, import, backup, PIN and Face ID screens are demonstrations, not working wallet storage, recovery or security. Do not enter real recovery phrases, private keys or passwords, or send funds to displayed addresses.
+
+Website descriptions of wallet features describe the intended product. No release date has been announced. A waitlist is available on every page.
+
+Glid is described as open-code. The app code is intended to be public for inspection and auditing. The app uses Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0); third-party components keep their own licences. The Glid name and logo are excluded, and forks must use another name and logo. The website code has a separate MIT licence; original images and branding are reserved.
+
+## Product and support
+
+- [Glid](https://glid.cash/): Product introduction, design previews and the waitlist.
+- [FAQs](https://glid.cash/faqs): Questions about Glid, the current prototype, updates and feedback.
+- [TestFlight beta](https://testflight.apple.com/join/46EBt3te): Try the interface prototype with sample data.
+- [Get in touch](mailto:wbbr.co@gmail.com): Product questions and feedback. Do not send sensitive wallet information.
+
+## Legal
+
+- [Privacy Policy](https://glid.cash/privacy): Website, TestFlight and contact data handling.
+- [Terms & Conditions](https://glid.cash/terms): Terms for the website and prototype.
+- [Privacy and legal enquiries](mailto:hello@stud.house): Contact STUD LONDON LTD.

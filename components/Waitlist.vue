@@ -1,6 +1,15 @@
 <script setup>
 import { TESTFLIGHT_URL } from '~/assets/content/links'
 
+const props = defineProps({ animate: { type: Boolean, default: true } })
+const section = ref(null)
+const { $initHomeAnimations } = useNuxtApp()
+let cleanup
+onMounted(() => {
+	if (props.animate) cleanup = $initHomeAnimations?.(section.value)
+})
+onBeforeUnmount(() => cleanup?.())
+
 // Waitlist sign-up, sent to server/api/waitlist.post.ts (which adds it to Notion).
 const email = ref('')
 const website = ref('') // hidden field that only bots fill in
@@ -24,7 +33,7 @@ async function subscribe() {
 </script>
 
 <template>
-	<section class="section section__grey" aria-labelledby="waitlist-title">
+	<section ref="section" class="section section__grey" aria-labelledby="waitlist-title">
 		<div class="contact" id="waitlist">
 			<div class="layout">
 				<div class="layout__third monospace opacity__50">
