@@ -4,6 +4,7 @@
 		<div class="site-footer__content layout__second">
 			<span>Glid © {{ new Date().getFullYear() }}</span>
 			<nav class="site-footer__links" aria-label="Footer">
+				<NuxtLink to="/screens" class="hover_effect"><span>Screens</span></NuxtLink>
 				<NuxtLink to="/faqs" class="hover_effect"><span>FAQs</span></NuxtLink>
 				<NuxtLink to="/privacy" class="hover_effect"><span>Privacy</span></NuxtLink>
 				<NuxtLink to="/terms" class="hover_effect"><span>Terms</span></NuxtLink>
@@ -36,6 +37,7 @@
 	// Copyright on the left, links together on the right (same spacing as the nav links).
 	&__links {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 1.2em;
 	}
 

@@ -31,7 +31,8 @@ for (const [path, page] of Object.entries(seoPages)) {
 	assert.equal(oneMeta('og:description'), page.description)
 	assert.equal(oneMeta('twitter:description'), page.description)
 	assert.equal(oneMeta('og:url'), `${siteUrl}${path}`)
-	assert.match(oneMeta('og:image'), /^https:\/\//)
+	assert.equal(oneMeta('og:image'), `${siteUrl}${page.image || '/og.jpg'}`)
+	assert.equal(oneMeta('twitter:image'), `${siteUrl}${page.image || '/og.jpg'}`)
 	assert.ok(!oneMeta('robots').includes('noindex'))
 	assert.equal(oneMeta('twitter:card'), 'summary_large_image')
 	const canonicals = tags(html, 'link').filter(tag => tag.rel === 'canonical')
@@ -42,7 +43,7 @@ for (const [path, page] of Object.entries(seoPages)) {
 	assert.equal(graph.filter(node => node['@type'] === 'WebSite').length, 1)
 	const ids = graph.map(node => node['@id'])
 	assert.equal(new Set(ids).size, ids.length)
-	const webpage = graph.find(node => ['WebPage', 'FAQPage'].includes(node['@type']))
+	const webpage = graph.find(node => ['WebPage', 'FAQPage', 'CollectionPage'].includes(node['@type']))
 	assert.equal(webpage.url, `${siteUrl}${path}`)
 	assert.ok(ids.includes(webpage.isPartOf['@id']))
 	assert.ok(ids.includes(webpage.publisher['@id']))
@@ -74,3 +75,24 @@ assert.ok(llms.includes('open-code'))
 assert.ok(llms.includes('sample data'))
 assert.ok(!/open[- ]source/i.test(llms))
 console.log('Sitemap, robots and llms.txt checks passed.')
+
+// The gallery needs every dark/light and theme variant, but no unreferenced captures.
+const gallery = JSON.parse(await readFile(new URL('../assets/content/screens.json', import.meta.url), 'utf8'))
+const imageFiles = new Set([
+	...gallery.sections.flatMap(section => section.screens.flatMap(screen => Object.values(screen.files))),
+	...Object.values(gallery.themes).flatMap(files => Object.values(files))
+])
+const importedImages = await readdir(new URL('../.output/public/img/screens/', import.meta.url))
+assert.deepEqual(importedImages.sort(), [...imageFiles].map(path => path.split('/').at(-1)).sort())
+for (const path of imageFiles) {
+	assert.match(path, /^\/img\/screens\/[a-z0-9-]+\.jpg$/)
+	const image = await readFile(new URL(`../.output/public${path}`, import.meta.url))
+	assert.ok(image.length > 0, `Empty screenshot: ${path}`)
+}
+const galleryHtml = await read('screens/index.html')
+assert.equal(schemas(galleryHtml).filter(node => node['@type'] === 'CollectionPage').length, 1)
+for (const section of gallery.sections) {
+	assert.ok(galleryHtml.includes(`id="${section.id}"`))
+	for (const screen of section.screens) assert.ok(galleryHtml.includes(screen.files.dark))
+}
+console.log(`Gallery checks passed: ${imageFiles.size} referenced images, no unused captures.`)

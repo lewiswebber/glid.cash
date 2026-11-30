@@ -38,6 +38,13 @@ html {
 
 body {
 	background: var(--bgcolor);
+	transition: background-color .35s ease;
+
+	&.page-screens { --bgcolor: #222; }
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
 }
 
 img, svg {

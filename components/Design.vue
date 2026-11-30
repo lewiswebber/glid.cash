@@ -355,6 +355,12 @@ Desktop sizes from the Figma 1665 frame, in vw.
 		overflow: hidden;
 		border-radius: calc(var(--screen-height) * 1cqh * 60 / 874);
 
+		// Squircle corners need a larger radius to match the rounded fallback visually.
+		@supports (corner-shape: squircle) {
+			corner-shape: squircle;
+			border-radius: calc(var(--screen-height) * 1cqh * 60 / 500);
+		}
+
 		// A video is the frame itself; an image fills its <picture> frame.
 		&:is(video) {
 			display: block;

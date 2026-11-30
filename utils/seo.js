@@ -9,6 +9,12 @@ export const seoPages = {
 		title: 'Glid — Open-code Bitcoin Wallet for iPhone',
 		description: 'Glid is an open-code, self-custody Bitcoin wallet being built for iPhone. Explore the TestFlight interface prototype and join the waitlist.'
 	},
+	'/screens': {
+		title: 'Glid Screens — iPhone Wallet Design & Flows',
+		image: '/og-screens.jpg',
+		imageAlt: 'Glid iPhone wallet screens',
+		description: 'Explore Glid’s iPhone wallet screens with sample data. Browse themes, light and dark appearances, wallet setup, payments and security flows.'
+	},
 	'/faqs': {
 		title: 'Glid FAQs — Bitcoin Wallet & TestFlight Beta',
 		description: 'Answers about Glid, the open-code Bitcoin wallet for iPhone: the TestFlight prototype, sample data, release updates and how to share feedback.'
@@ -53,7 +59,7 @@ export function pageSchema(path, categories = []) {
 	const page = seoPages[path]
 	const url = `${siteUrl}${path}`
 	const webpage = {
-		'@type': path === '/faqs' ? 'FAQPage' : 'WebPage',
+		'@type': path === '/faqs' ? 'FAQPage' : path === '/screens' ? 'CollectionPage' : 'WebPage',
 		'@id': `${url}#webpage`,
 		url,
 		name: page.title,

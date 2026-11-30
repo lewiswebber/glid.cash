@@ -13,6 +13,7 @@ Glid is described as open-code. The app code is intended to be public for inspec
 ## Product and support
 
 - [Glid](https://glid.cash/): Product introduction, design previews and the waitlist.
+- [Screens](https://glid.cash/screens): App screens and flows captured with sample data, with theme, colour and dark/light appearance controls.
 - [FAQs](https://glid.cash/faqs): Questions about Glid, the current prototype, updates and feedback.
 - [TestFlight beta](https://testflight.apple.com/join/46EBt3te): Try the interface prototype with sample data.
 - [Get in touch](mailto:wbbr.co@gmail.com): Product questions and feedback. Do not send sensitive wallet information.

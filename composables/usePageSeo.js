@@ -1,14 +1,18 @@
 import { siteUrl, seoPages, pageSchema, serializeSchema } from '~/utils/seo'
 
 export function usePageSeo(path, categories = []) {
-	const { title, description } = seoPages[path]
+	const { title, description, image = '/og.jpg', imageAlt = 'Glid — Bitcoin wallet for iPhone' } = seoPages[path]
 	useSeoMeta({
 		title,
 		description,
 		ogTitle: title,
+		ogImage: `${siteUrl}${image}`,
+		ogImageAlt: imageAlt,
 		ogDescription: description,
 		ogUrl: `${siteUrl}${path}`,
 		twitterTitle: title,
+		twitterImage: `${siteUrl}${image}`,
+		twitterImageAlt: imageAlt,
 		twitterDescription: description
 	})
 	useHead({
