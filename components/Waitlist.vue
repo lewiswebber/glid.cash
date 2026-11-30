@@ -53,6 +53,7 @@ async function subscribe() {
 					<p class="text-large" data-splitting>In the meantime, you can try a very early build through Apple’s TestFlight. For now it’s UI only, using sample data, so no real bitcoin is involved. If you have a question or just want to say hello, get in touch.</p>
 					<div class="contact__action">
 						<a :href="TESTFLIGHT_URL" class="contact__link text-large hover_effect" effect__fadeItem target="_blank" rel="noopener"><span>Join the Glid beta (TestFlight)</span></a>
+						<a href="/screens" class="contact__link text-large hover_effect" effect__fadeItem><span>View all Screens</span></a>
 						<a href="mailto:wbbr.co@gmail.com" class="contact__link text-large hover_effect" effect__fadeItem><span>Get in touch</span></a>
 					</div>
 				</div>
