@@ -1,7 +1,7 @@
 {
   "name": "Glid",
   "short_name": "Glid",
-  "description": "A simple, beautifully designed non-custodial Bitcoin wallet for iOS.",
+  "description": "A simple, beautifully designed non-custodial Bitcoin wallet for iPhone. In beta on TestFlight.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#7c7c7c",

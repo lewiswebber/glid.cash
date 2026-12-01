@@ -1,3 +1,7 @@
+<script setup>
+import { GITHUB_URL } from '~/assets/content/links'
+</script>
+
 <template>
 	<footer class="site-footer layout monospace">
 		<div class="layout__third" aria-hidden="true" />
@@ -8,6 +12,7 @@
 				<NuxtLink to="/faqs" class="hover_effect"><span>FAQs</span></NuxtLink>
 				<NuxtLink to="/privacy" class="hover_effect"><span>Privacy</span></NuxtLink>
 				<NuxtLink to="/terms" class="hover_effect"><span>Terms</span></NuxtLink>
+				<a :href="GITHUB_URL" class="hover_effect" target="_blank" rel="noopener"><span>GitHub</span></a>
 			</nav>
 		</div>
 	</footer>

@@ -11,20 +11,20 @@ export const features = {
 	}, {
 		title: 'Every payment, in plain English',
 		paragraphs: [
-			"A payment should still make sense when you come back to it months later. By saving the people you pay and adding labels, you can recognise each transaction and see what it was worth in your currency that day.",
-			"That same clarity carries through to getting paid: share a QR code or link with a fresh address, then export your history whenever you need a record."
+			"A payment should still make sense when you come back to it months later. Every transaction shows what it was worth in your currency on the day it happened, so you can recognise it when you look back.",
+			"That same clarity carries through to getting paid: share a QR code or your address, and see the payment arrive in your history."
 		]
 	}, {
 		title: 'Calm by design',
 		paragraphs: [
 			"Taking care of your own bitcoin can feel like a big step. Glid makes that first move easier to understand, with a straightforward backup experience and keys that stay on your phone, under your control.",
-			"Once you’re settled in, you can see how your holdings have changed without being drawn into watching every price movement. There’s room to hold your bitcoin and get on with your day."
+			"A PIN and Face ID keep the app locked, every payment needs your approval, and an encrypted iCloud backup means a lost phone doesn’t have to mean lost bitcoin."
 		]
 	}, {
 		title: 'Free and open',
 		paragraphs: [
-			"When an app looks after something as personal as your money, you should be able to see how it works. Glid’s code will be public, so anyone can examine how it handles keys and check the decisions behind it.",
-			"That openness extends to the whole app on your phone. Everything from organising your wallets to sending and receiving bitcoin will be free and open-code."
+			"When an app looks after something as personal as your money, you should be able to see how it works. Glid’s code is public, so anyone can examine how it handles keys and check the decisions behind it.",
+			"That openness extends to the whole app on your phone. Everything from organising your wallets to sending and receiving bitcoin is free, with no fees of our own, and the code is open to read under a non-commercial licence."
 		]
 	}].map((item, index) => ({
 		...item,
@@ -54,7 +54,7 @@ export const design = {
 		title: 'Payments Made Simple',
 		paragraphs: [
 			"Paste an address or scan a QR code, choose how much, and you’re ready to go. Amounts show in your own currency, so you always know what you’re sending.",
-			"There’s no jargon to decode along the way, just a clear check before anything leaves your wallet. Afterwards, the payment sits in your history, easy to recognise when you look back."
+			"There’s no jargon to decode along the way, just a clear check before anything leaves your wallet. Afterwards, the payment sits in your history with what it was worth on the day, easy to recognise when you look back."
 		],
 		alt: 'Glid transactions list, then starting a payment by entering a Bitcoin address',
 		gradient: ['#7c7c7c', '#88441e']
@@ -64,7 +64,7 @@ export const design = {
 		title: 'Calm by Design',
 		paragraphs: [
 			"Taking care of your own bitcoin can feel like a big step. Glid makes that first move easier to understand, with a straightforward backup experience and keys that stay on your phone, under your control.",
-			"Once you’re settled in, you can see how your holdings have changed without being drawn into watching every price movement. There’s room to hold your bitcoin and get on with your day."
+			"A PIN and Face ID keep the app locked, every payment needs your approval, and an encrypted iCloud backup means a lost phone doesn’t have to mean lost bitcoin."
 		],
 		alt: 'Glid wallet setup: choosing and confirming a PIN',
 		gradient: ['#bbbbbb', '#517386']
@@ -73,10 +73,9 @@ export const design = {
 		video: true,
 		title: 'Free and Open',
 		paragraphs: [
-			"When an app looks after something as personal as your money, you should be able to see how it works. Glid’s code will be public, so anyone can examine how it handles keys and check the decisions behind it.",
-			"That openness extends to the whole app on your phone. Everything from organising your wallets to sending and receiving bitcoin will be free and open-code."
+			"When an app looks after something as personal as your money, you should be able to see how it works. Glid’s code is public, so anyone can examine how it handles keys and check the decisions behind it.",
+			"That openness extends to the whole app on your phone. Everything from organising your wallets to sending and receiving bitcoin is free, with no fees of our own, and the code is open to read under a non-commercial licence."
 		],
-		note: '[Public repo coming soon]',
 		alt: 'Glid savings wallet, then receiving bitcoin with a QR code and address',
 		gradient: ['#7c7c7c', '#395340']
 	}]

@@ -1,21 +1,42 @@
-MIT License
+The code of this website is licensed under the Creative Commons
+Attribution-NonCommercial 4.0 International Public License (CC BY-NC 4.0), the
+same licence as the Glid iPhone app.
 
 Copyright (c) 2026 STUD LONDON LTD
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+The full, legally binding text is at
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+and applies to the website's source code in this repository. It does not apply
+to the parts listed under "Not covered" below. What follows is a plain summary
+and does not replace it.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+You may:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+  - Share: copy and redistribute the code in any medium or format.
+  - Adapt: remix, change and build on the code.
+
+On these conditions:
+
+  - Credit: name the author, link to the licence and say if you made changes.
+    Do it in any reasonable way, but never so that it looks as if we endorse
+    you or what you did with it.
+
+  - Non-commercial use only: you may not use the code, or anything built from
+    it, for commercial purposes. That includes selling it, or offering it or a
+    derivative as a paid product or service.
+
+  - No further restrictions: you may not add legal terms or technical
+    measures that stop others doing anything this licence allows.
+
+Not covered:
+
+  - Original images, video, illustrations and Glid branding (the name "Glid",
+    the Glid logo, the app screens and the site's copy). All rights in these
+    are reserved by STUD LONDON LTD. A fork must use its own name, logo,
+    images and text.
+  - Third-party assets, which keep their own licences, as listed in README.md
+    (the 3D phone model and the Geist Mono font).
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+AND NON-INFRINGEMENT.

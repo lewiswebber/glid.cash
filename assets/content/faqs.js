@@ -2,25 +2,56 @@ export const faqCategories = [
 	{
 		category: 'About Glid',
 		items: [
-			{ question: 'What is Glid?', answer: 'Glid is an open-code, self-custody Bitcoin wallet being built for iPhone. We’re making a wallet that’s pleasant to open and easy to understand. It is still in early development.' },
-			{ question: 'Is Glid available yet?', answer: 'You can explore an early interface prototype through TestFlight. The working wallet is still in development, and we haven’t announced a release date.' },
-			{ question: 'Which devices is Glid being built for?', answer: 'Glid is being built for iPhone. The current prototype is distributed through Apple’s TestFlight.' }
+			{ question: 'What is Glid?', answer: 'Glid is an open-code, self-custody Bitcoin wallet for iPhone. We’re making a wallet that’s pleasant to open and easy to understand. Your keys stay on your phone, and nobody else holds your money.' },
+			{ question: 'Is Glid available yet?', answer: 'Glid is in beta. You can install it through Apple’s TestFlight and use it with real bitcoin. It isn’t on the App Store yet, and we haven’t announced a release date.' },
+			{ question: 'Which devices does Glid run on?', answer: 'iPhone, with iOS 26 or later. The beta is distributed through Apple’s TestFlight.' },
+			{ question: 'Does Glid cost anything?', answer: 'No. The app is free and we don’t add a fee of our own to payments. The network fee you see before you send goes to the Bitcoin network, not to us.' }
 		]
 	},
 	{
 		category: 'The TestFlight Beta',
 		items: [
-			{ question: 'How can I try Glid?', answer: 'Use the TestFlight link in the navigation to join the Glid beta. The current build lets you explore the interface using sample data.' },
-			{ question: 'Can I send or receive bitcoin in the beta?', answer: 'No. The current build is an interface prototype. Wallets, balances, transactions, prices and fees are sample data. It does not connect to the Bitcoin network or send real transactions. Do not send funds to any address shown in the prototype.' },
-			{ question: 'Can I import my existing wallet?', answer: 'The creation, import and backup screens are demonstrations. They do not currently provide working wallet storage or recovery. Use sample information only, and never enter a real recovery phrase, private key or password.' },
-			{ question: 'Are PIN and Face ID working security features?', answer: 'Not in the current prototype. These screens demonstrate the intended experience and do not yet provide working wallet security.' }
+			{ question: 'How can I try Glid?', answer: 'Use the TestFlight link in the navigation to join the Glid beta. It needs the free TestFlight app from Apple.' },
+			{ question: 'Is the beta a real wallet?', answer: 'Yes. It uses the real Bitcoin network, so the bitcoin in it is real and a payment can’t be undone. This is a beta: it may have bugs, so only put in an amount you can afford to lose, and start with a small one.' },
+			{ question: 'Can I send and receive bitcoin?', answer: 'Yes. Receive shows your address and a QR code. To send, paste an address or scan a QR code, choose an amount in bitcoin or your own currency, check the review and slide to send. You approve every payment with Face ID, Touch ID or your PIN.' },
+			{ question: 'Can I import my existing wallet?', answer: 'Yes. You can bring in a wallet with its 12 or 24 word recovery phrase, or from a Glid backup in your iCloud. Glid checks the usual Bitcoin address types to find your funds. While Glid is in beta, we’d suggest trying it with a small amount first.' },
+			{ question: 'What isn’t in the beta yet?', answer: 'Saved contacts and labels, exporting your history, payment requests, speeding up a stuck payment, custom fees and the Lightning network. They’re planned for later. The history shows the last six months of payments.' },
+			{ question: 'Why does my balance sometimes show a note instead of an amount?', answer: 'Glid reads your balance from public Bitcoin servers, which can be slow or busy. If it can’t reach one, it says so instead of showing zero, and it keeps trying. You can pull down on the home screen to try again.' }
+		]
+	},
+	{
+		category: 'Keys, Backup & Security',
+		items: [
+			{ question: 'Who holds my keys?', answer: 'You do. Your recovery phrase and keys are made and kept on your phone, in its secure Keychain, and are never sent to us. That also means we can’t recover or move your money for you.' },
+			{ question: 'How do the PIN and Face ID work?', answer: 'You choose a PIN when you start, and can add Face ID or Touch ID. They lock the app and approve payments. Glid never sees your face or fingerprint. You choose how long the app can be left before it locks again, from immediately to 30 minutes, in Security settings.' },
+			{ question: 'What if I forget my PIN?', answer: 'A forgotten PIN can’t be recovered. If Face ID or Touch ID is on, use it to open the app and change your PIN in Security settings. If not, delete Glid, install it again and import your wallet with your recovery phrase or your iCloud backup.' },
+			{ question: 'How does the iCloud backup work?', answer: 'If you choose it, Glid encrypts your recovery phrase on your phone with a password only you know, then keeps the encrypted copy in your own iCloud. Neither we nor Apple can read it. You can restore it on another iPhone with the password.' },
+			{ question: 'What if I forget my backup password or lose my recovery phrase?', answer: 'They can’t be recovered, by us or by anyone. Write your recovery phrase on paper and keep it somewhere safe and offline. Anyone who has it can take your bitcoin, so never share it or photograph it.' },
+			{ question: 'What if I lose my phone?', answer: 'Your bitcoin isn’t on the phone, it’s on the Bitcoin network. Install Glid on a new iPhone and import your wallet with your recovery phrase or your iCloud backup. Without one of them, the money can’t be reached.' },
+			{ question: 'Who can see what I do?', answer: 'To show your balance and send payments, Glid asks public Bitcoin servers (currently Blockstream and mempool.space) about your wallet’s addresses. They can see your phone’s IP address and the addresses it asks about. We run no servers of our own for this yet and receive none of it. The Privacy Policy has the details.' }
+		]
+	},
+	{
+		category: 'Payments & Fees',
+		items: [
+			{ question: 'What are network fees?', answer: 'Every Bitcoin payment pays a small fee to the network. Glid shows it before you send. It asks fee estimates from two servers and uses the lower one, and keeps the fee on any payment to about one dollar at most, so a payment can sometimes take longer to confirm.' },
+			{ question: 'Why is my payment pending?', answer: 'A payment is pending until it is included in a block, which usually takes a few minutes to an hour. It shows in your history straight away, and its balance is taken out as soon as it is sent.' }
+		]
+	},
+	{
+		category: 'Open Code',
+		items: [
+			{ question: 'Is Glid open-source?', answer: 'Glid is open-code: the code is public so anyone can read it, audit it and check how it handles keys. You can find it on GitHub at', link: { href: 'https://github.com/lewiswebber/glid', label: 'github.com/lewiswebber/glid' }, afterLink: '. The app is licensed under Creative Commons Attribution-NonCommercial 4.0, which allows reading, sharing and building on the code for non-commercial purposes with credit, but not selling it. That is why we say open-code rather than open-source.' },
+			{ question: 'Can I use Glid’s code in my own project?', answer: 'For non-commercial projects, with credit, yes. You can’t sell it or use it in a paid product. The name “Glid” and the Glid logo aren’t part of the licence, so a fork needs its own name and logo.' }
 		]
 	},
 	{
 		category: 'Updates & Feedback',
 		items: [
-			{ question: 'How can I hear when Glid is ready?', answer: 'Join the waitlist below and we’ll let you know when Glid is ready.' },
-			{ question: 'How can I share feedback?', answer: 'You can send feedback through TestFlight or email', link: { href: 'mailto:wbbr.co@gmail.com', label: 'wbbr.co@gmail.com' }, afterLink: '. Please don’t include real recovery phrases, private keys or other sensitive wallet information.' }
+			{ question: 'How can I hear when Glid is on the App Store?', answer: 'Join the waitlist below and we’ll let you know when it’s ready.' },
+			{ question: 'How can I share feedback?', answer: 'You can send feedback through TestFlight or email', link: { href: 'mailto:hello@stud.house', label: 'hello@stud.house' }, afterLink: '. Please don’t include your recovery phrase, private keys or other sensitive wallet information.' },
+			{ question: 'Can I report a bug or suggest a change in the code?', answer: 'Yes. Issues and pull requests are welcome on GitHub at', link: { href: 'https://github.com/lewiswebber/glid', label: 'github.com/lewiswebber/glid' }, afterLink: '. For a security problem, please email us instead (see the next question).' },
+			{ question: 'How do I report a security problem?', answer: 'Please email', link: { href: 'mailto:hello@stud.house', label: 'hello@stud.house' }, afterLink: ' privately, and give us a chance to fix it before sharing it. Don’t access anyone else’s wallet or data while looking into it.' }
 		]
 	}
 ]

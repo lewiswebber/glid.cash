@@ -12,7 +12,7 @@ usePageSeo('/faqs', faqCategories)
 				<div class="layout__third" aria-hidden="true" />
 				<div class="faqs-page__intro layout__second">
 					<h1>FAQs</h1>
-					<p class="text-large">A few answers about Glid, the current TestFlight prototype and what’s coming next. We’re still building, and we’ll keep this page updated as things develop.</p>
+					<p class="text-large">A few answers about Glid, the TestFlight beta, your keys and backups, and what’s coming next. Glid is still in beta, and we’ll keep this page updated as things develop.</p>
 				</div>
 			</div>
 			<FaqAccordion :categories="faqCategories" />

@@ -10,43 +10,81 @@ usePageSeo('/privacy')
 				<div class="layout__third" aria-hidden="true" />
 				<article class="layout__second">
 					<h1>Privacy Policy</h1>
-					<p class="monospace opacity__50">Last updated: 23 November 2026</p>
+					<p class="monospace opacity__50">Last updated: 1 December 2026</p>
 					<p>
-						Glid is provided by STUD LONDON LTD ("we", "our", or "us"). This policy covers
-						glid.cash, the Glid iOS app currently available through TestFlight, and communications
-						with us. STUD LONDON LTD is responsible for the personal information we handle as
-						described below.
+						Glid is provided by STUD LONDON LTD (“we”, “our”, or “us”). This policy covers
+						glid.cash, the Glid iOS app, currently available as a beta through TestFlight, and
+						communications with us. STUD LONDON LTD is responsible for the personal information
+						we handle as described below.
 					</p>
 
-					<h2 class="monospace opacity__50">001. The Current App</h2>
+					<h2 class="monospace opacity__50">001. The Glid App</h2>
 					<p>
-						Glid is currently an interface prototype for testing. Wallets, balances, transactions,
-						prices, and fees use sample data. The app does not currently connect to the Bitcoin
-						network or send real transactions. Wallet import, backup, PIN, and Face ID screens
-						are demonstrations, not functioning wallet storage or security features.
+						Glid is a self-custody Bitcoin wallet. In the beta it works with real bitcoin on the
+						Bitcoin network. The app has no account and no login, and we do not run a server
+						that holds your wallet, your keys or your balance. Your recovery phrase and keys are
+						created and kept on your device, in the iOS Keychain, and are never sent to us. We
+						cannot see your funds, move them, or recover them for you.
 					</p>
 					<p>
-						The current app does not require an account, send information you enter to our servers,
-						or include advertising or analytics SDKs. We do not receive your wallet names,
-						entered recovery phrases, PINs, passwords, or scanned addresses through the app.
-						Please use test information only, not real recovery phrases, private keys, or funds.
-						TestFlight’s separate data handling is explained below.
+						The app does not include advertising or analytics SDKs. We do not receive your
+						wallet names, recovery phrases, PINs, passwords, addresses, balances or transactions
+						through the app. Please never send your recovery phrase to anyone, including us.
 					</p>
 
 					<h2 class="monospace opacity__50">002. Information on Your Device</h2>
 					<p>
-						Display preferences, such as appearance and selected currency, are saved on your
-						device. Information entered in the prototype’s forms is handled locally in app
-						memory. The sample iCloud backup screens do not currently access or upload to iCloud.
+						The app saves on your device your wallets (their names, order and colours), the
+						balances and history it has read from the network, and your preferences, such as
+						appearance, display currency and how long the app can be left before it locks. Your
+						PIN is kept only as a salted hash in the Keychain, never as the PIN itself. If you
+						turn on Face ID or Touch ID, iOS checks your face or fingerprint; Glid only learns
+						whether it matched and never receives that data.
 					</p>
 					<p>
 						If you use the QR scanner and grant camera permission, the app processes the camera
 						feed on your device to read QR codes. It does not record or upload camera images.
 						You can change camera permission in iOS Settings. Copy and paste actions use your
-						device’s clipboard when you choose those actions; pasted information is not sent to us.
+						device’s clipboard when you choose those actions; pasted information is not sent to
+						us.
 					</p>
 
-					<h2 class="monospace opacity__50">003. TestFlight</h2>
+					<h2 class="monospace opacity__50">003. The Bitcoin Network and Public Servers</h2>
+					<p>
+						To show your balance and history, estimate fees and send payments, the app contacts
+						public Bitcoin servers run by other organisations: currently Blockstream and
+						mempool.space. These servers receive your phone’s IP address and the wallet
+						addresses and transactions it asks about, and a payment you send is passed to them
+						to be broadcast. They are governed by their own privacy policies and may keep logs.
+						We do not operate them and receive none of this information.
+					</p>
+					<p>
+						The app also asks mempool.space for current bitcoin prices in your currency, and for
+						what bitcoin was worth when each of your recent transactions happened, which tells
+						that service roughly when those transactions took place. Bitcoin payments are also
+						public by design: anyone can see them on the blockchain, without your name. If we
+						run servers of our own in future, we will update this policy before that changes how
+						your information is handled.
+					</p>
+
+					<h2 class="monospace opacity__50">004. iCloud Backup</h2>
+					<p>
+						If you choose to back up a wallet, the app encrypts its recovery phrase on your
+						device with a password you choose, before anything leaves your phone, and keeps the
+						encrypted copy in your own iCloud (CloudKit’s private database for the Glid
+						container). Without your password, neither we nor Apple can read it, and we cannot
+						recover a forgotten password.
+					</p>
+					<p>
+						Stored beside the encrypted copy, and not encrypted, are the wallet’s name, its
+						theme and colours, which Bitcoin network it is for, and when the backup was made.
+						This lets the list of backups show them before you enter a password. We have no
+						access to your iCloud; Apple’s terms and privacy policy apply to that storage.
+						Removing a wallet from the app does not delete its backup. You can delete backups in
+						the app under Security settings, Manage iCloud backups, or in your iCloud settings.
+					</p>
+
+					<h2 class="monospace opacity__50">005. TestFlight</h2>
 					<p>
 						Apple automatically collects crash logs and beta usage information and shares them
 						with us through TestFlight. This includes information about app installs, sessions,
@@ -58,90 +96,102 @@ usePageSeo('/privacy')
 					<p>
 						We use this information to investigate problems and improve Glid. We do not share
 						TestFlight testing data with third parties. Apple handles information under its own
-						<a href="https://www.apple.com/legal/privacy/data/en/test-flight/" target="_blank" rel="noopener noreferrer">TestFlight privacy notice</a>,
-						which explains its collection and retention practices.
+						<a href="https://www.apple.com/legal/privacy/data/en/test-flight/" target="_blank"
+						rel="noopener noreferrer">TestFlight privacy notice</a>, which explains its
+						collection and retention practices.
 					</p>
 
-					<h2 class="monospace opacity__50">004. Website and Contact Information</h2>
+					<h2 class="monospace opacity__50">006. Website and Contact Information</h2>
 					<p>
 						Website hosting and analytics services may process technical and usage information,
 						including your IP address, browser and device type, and pages visited. The website
 						uses Google Tag Manager to manage tracking tags. Depending on the tags enabled,
 						analytics services may use cookies or similar technologies. You can manage or block
-						cookies in your browser settings. This website tracking is separate from the app.
+						cookies in your browser settings. This website tracking is separate from the app,
+						which has none.
 					</p>
 					<p>
-						If you email us, we receive your email address and the information you include.
-						We use this to respond to enquiries and support requests. Please avoid including
-						sensitive wallet information in emails, screenshots, or TestFlight feedback.
+						If you email us, we receive your email address and the information you include. We
+						use this to respond to enquiries and support requests. Please avoid including your
+						recovery phrase or other sensitive wallet information in emails, screenshots, or
+						TestFlight feedback.
 					</p>
 					<p>
 						If you join the waitlist on the website, we receive your email address and store it
-						in Notion, which we use to keep the list. We use it only to tell you about Glid, such as
-						when it launches, and you can ask us to remove it at any time.
+						in Notion, which we use to keep the list. We use it only to tell you about Glid,
+						such as when it launches on the App Store, and you can ask us to remove it at any
+						time.
 					</p>
 
-					<h2 class="monospace opacity__50">005. How We Use and Share Information</h2>
+					<h2 class="monospace opacity__50">007. How We Use and Share Information</h2>
 					<p>
-						We use information to operate and secure the website, respond to messages, tell waitlist members when Glid is ready, understand
-						website usage, and improve the app using beta feedback. Where applicable, we rely on
-						our legitimate interests in maintaining and improving Glid and responding to enquiries,
-						consent where required, and compliance with legal obligations.
+						We use information to operate and secure the website, respond to messages, tell
+						waitlist members when Glid is ready, understand website usage, and improve the app
+						using beta feedback. Where applicable, we rely on our legitimate interests in
+						maintaining and improving Glid and responding to enquiries, consent where required,
+						and compliance with legal obligations.
 					</p>
 					<p>
-						We do not sell personal information. Website hosting, email, analytics, and
-						sign-up list (Notion) providers may process website, sign-up, or correspondence data to
-						provide their services. We may disclose
-						information where required by law. The TestFlight information described above is
-						subject to Apple’s restrictions on sharing.
-					</p>
-
-					<h2 class="monospace opacity__50">006. Retention and Security</h2>
-					<p>
-						We keep waitlist emails until you ask us to remove them or the waitlist closes. We keep
-						correspondence and any beta feedback or diagnostic information we retain
-						only as long as needed to respond to you, investigate issues, improve the beta, or
-						meet legal obligations. Apple controls retention within its TestFlight service.
-						You can contact us to request deletion of information we hold about you.
-					</p>
-					<p>
-						Local app preferences can be removed by deleting the app from your device.
-						Deleting the app does not delete information already shared through TestFlight or
-						email. No method of electronic storage or internet transmission is completely secure.
+						We do not sell personal information. Website hosting, email, analytics, and sign-up
+						list (Notion) providers may process website, sign-up, or correspondence data to
+						provide their services. We may disclose information where required by law. The
+						TestFlight information described above is subject to Apple’s restrictions on
+						sharing.
 					</p>
 
-					<h2 class="monospace opacity__50">007. External Services</h2>
+					<h2 class="monospace opacity__50">008. Retention, Removal and Security</h2>
 					<p>
-						If you choose to open an external link, including a transaction link to mempool.space,
-						that service receives the information needed to load the page, such as your IP address
-						and the transaction identifier in the link. Its own privacy policy applies. We do not
-						control the privacy practices of external websites or Apple’s services.
+						We keep waitlist emails until you ask us to remove them or the waitlist closes. We
+						keep correspondence and any beta feedback or diagnostic information we retain only
+						as long as needed to respond to you, investigate issues, improve the beta, or meet
+						legal obligations. Apple controls retention within its TestFlight service. You can
+						contact us to request deletion of information we hold about you.
+					</p>
+					<p>
+						Deleting the app removes its settings and saved wallet records from your device, but
+						iOS may keep a wallet’s keys in the Keychain, so a reinstalled Glid can offer to
+						bring those wallets back. To remove them for good, remove the wallet in the app, or
+						use Security settings, Manage backups, Wallets on this iPhone. Deleting the app does
+						not delete information already shared through TestFlight or email, or any iCloud
+						backup. No method of electronic storage or internet transmission is completely
+						secure.
 					</p>
 
-					<h2 class="monospace opacity__50">008. Your Rights</h2>
+					<h2 class="monospace opacity__50">009. External Services</h2>
+					<p>
+						If you choose to open an external link, including a transaction link to
+						mempool.space, that service receives the information needed to load the page, such
+						as your IP address and the transaction identifier in the link. Its own privacy
+						policy applies. We do not control the privacy practices of external websites or of
+						Apple’s services.
+					</p>
+
+					<h2 class="monospace opacity__50">010. Your Rights</h2>
 					<p>
 						Depending on applicable law, you may have rights to access, correct, or delete your
 						personal information, restrict or object to its use, or request a portable copy.
-						Where processing relies on consent, you may withdraw it. Contact us below to make
-						a request, including for TestFlight information available to us. We cannot retrieve
-						information that stays solely on your device.
+						Where processing relies on consent, you may withdraw it. Contact us below to make a
+						request, including for TestFlight information available to us. We cannot retrieve
+						information that stays solely on your device, or in your iCloud.
 					</p>
 					<p>
-						You may also complain to your local data protection authority. In the UK, this is the
-						<a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">Information Commissioner’s Office (ICO)</a>.
-					</p>
-
-					<h2 class="monospace opacity__50">009. Changes to This Policy</h2>
-					<p>
-						This policy describes the current website and TestFlight prototype. We will update
-						it as Glid develops, including before introducing features that change how personal
-						information is handled. The date above indicates the latest update.
+						You may also complain to your local data protection authority. In the UK, this is
+						the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener
+						noreferrer">Information Commissioner’s Office (ICO)</a>.
 					</p>
 
-					<h2 class="monospace opacity__50">010. Contact</h2>
+					<h2 class="monospace opacity__50">011. Changes to This Policy</h2>
 					<p>
-						For privacy questions or requests, contact STUD LONDON LTD at
-						<a href="mailto:hello@stud.house">hello@stud.house</a>.
+						This policy describes the current website and the Glid beta on TestFlight. We will
+						update it as Glid develops, including before introducing features that change how
+						personal information is handled, such as servers of our own or the App Store
+						release. The date above indicates the latest update.
+					</p>
+
+					<h2 class="monospace opacity__50">012. Contact</h2>
+					<p>
+						For privacy questions or requests, contact STUD LONDON LTD at <a
+						href="mailto:hello@stud.house">hello@stud.house</a>.
 					</p>
 				</article>
 			</div>

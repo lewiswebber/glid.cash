@@ -1,6 +1,6 @@
 # glid.cash
 
-Landing page for Glid, a simple, beautifully designed open-code, non-custodial Bitcoin wallet for iOS.
+Website for Glid, a simple, beautifully designed open-code, non-custodial Bitcoin wallet for iOS (in beta on TestFlight).
 
 Nuxt 3 · Lenis · @nuxt/fonts (Geist Mono)
 
@@ -31,16 +31,19 @@ indexing; these local checks do not establish search rankings or rich results.
 
 ## License
 
-The website code is licensed under the [MIT License](LICENSE).
-Original images and Glid branding are not covered by the code licence;
-all rights to those assets are reserved by STUD LONDON LTD. Third-party assets
-retain their own licences, as listed below.
+The website code is licensed under Creative Commons Attribution-NonCommercial 4.0
+(CC BY-NC 4.0), the same licence as the Glid iPhone app: reuse requires
+attribution and is limited to non-commercial purposes. See [LICENSE](LICENSE).
+Original images, video and Glid branding (the name, the logo and the site's copy)
+are not covered by the code licence; all rights to those assets are reserved by
+STUD LONDON LTD, and a fork must use its own. Third-party assets retain their own
+licences, as listed below.
 
-The Glid iPhone app is a separate project licensed under Creative Commons
-Attribution-NonCommercial 4.0 (CC BY-NC 4.0). Its code is intended to be public
-for inspection and auditing, with reuse subject to attribution and non-commercial
-terms. The app licence excludes the Glid name and logo; forks must use another
-name and logo. Third-party app components retain their own licences.
+The Glid iPhone app is a separate project under the same licence. Its code is
+public for inspection and auditing, with reuse subject to
+attribution and non-commercial terms. The app licence excludes the Glid name and
+logo; forks must use another name and logo. Third-party app components retain
+their own licences.
 
 ## Credits
 

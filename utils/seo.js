@@ -3,11 +3,11 @@ export const organizationId = `${siteUrl}/#organization`
 export const websiteId = `${siteUrl}/#website`
 export const appId = `${siteUrl}/#app`
 
-// Shared by metadata and page schemas. Keep descriptions factual about the current build.
+// Shared by metadata and page schemas. Keep descriptions factual about the current build (a TestFlight beta of a real wallet).
 export const seoPages = {
 	'/': {
-		title: 'Glid — Open-code Bitcoin Wallet for iPhone',
-		description: 'Glid is an open-code, self-custody Bitcoin wallet being built for iPhone. Explore the TestFlight interface prototype and join the waitlist.'
+		title: 'Glid — Self-custody Bitcoin Wallet for iPhone',
+		description: 'Glid is an open-code, self-custody Bitcoin wallet for iPhone. Try the beta on TestFlight with real bitcoin, or join the waitlist for the App Store.'
 	},
 	'/screens': {
 		title: 'Glid Screens — iPhone Wallet Design & Flows',
@@ -17,15 +17,15 @@ export const seoPages = {
 	},
 	'/faqs': {
 		title: 'Glid FAQs — Bitcoin Wallet & TestFlight Beta',
-		description: 'Answers about Glid, the open-code Bitcoin wallet for iPhone: the TestFlight prototype, sample data, release updates and how to share feedback.'
+		description: 'Answers about Glid, the self-custody Bitcoin wallet for iPhone: the TestFlight beta, keys and backup, fees, open code and how to share feedback.'
 	},
 	'/privacy': {
 		title: 'Privacy Policy — Glid',
-		description: 'How Glid handles information when you use our website and TestFlight app or contact us.'
+		description: 'How Glid handles information when you use our website, the Glid app (TestFlight beta) or contact us.'
 	},
 	'/terms': {
 		title: 'Terms & Conditions — Glid',
-		description: 'Terms for using the Glid website and current iOS TestFlight prototype.'
+		description: 'Terms for using the Glid website and the Glid iOS app beta (TestFlight), a self-custody Bitcoin wallet.'
 	}
 }
 
@@ -76,7 +76,7 @@ export function pageSchema(path, categories = []) {
 			'@id': appId,
 			name: 'Glid',
 			url,
-			description: 'An open-code, self-custody Bitcoin wallet being built for iPhone. The current TestFlight build is an interface prototype using sample data; it does not send real bitcoin.',
+			description: 'An open-code, self-custody Bitcoin wallet for iPhone. It is in beta on TestFlight and works with real bitcoin; only use an amount you can afford to lose.',
 			operatingSystem: 'iOS',
 			applicationCategory: 'FinanceApplication',
 			image: `${siteUrl}/icon-512.png`,

@@ -1,5 +1,5 @@
 <script setup>
-import { TESTFLIGHT_URL } from '~/assets/content/links'
+import { TESTFLIGHT_URL, GITHUB_URL } from '~/assets/content/links'
 
 const props = defineProps({ animate: { type: Boolean, default: true } })
 const section = ref(null)
@@ -23,7 +23,7 @@ async function subscribe() {
 	try {
 		await $fetch('/api/waitlist', { method: 'POST', body: { email: email.value, website: website.value } })
 		status.value = 'done'
-		message.value = 'You’re on the waitlist. We’ll let you know when Glid is ready.'
+		message.value = 'You’re on the waitlist. We’ll let you know when Glid is on the App Store.'
 		email.value = ''
 	} catch (error) {
 		status.value = 'error'
@@ -40,9 +40,9 @@ async function subscribe() {
 					<span class="block" data-splitting effect__titleRandom>03 / Waitlist</span>
 				</div>
 				<div class="contact__content layout__second" effect__textFade>
-					<h2 id="waitlist-title" class="contact__title text-title" data-splitting>Glid is Coming Soon.</h2>
+					<h2 id="waitlist-title" class="contact__title text-title" data-splitting>Glid is in Beta.</h2>
 					<p class="text-large" data-splitting>Most Bitcoin wallets are cold and technical, built for experts. So many people leave their bitcoin on exchanges, because holding it themselves feels risky and confusing. We’re making Glid to close that gap, with a wallet that’s pleasant to open and easy to understand.</p>
-					<p class="contact__highlight text-large" data-splitting>Join the waitlist and we’ll let you know as soon as it’s ready.</p>
+					<p class="contact__highlight text-large" data-splitting>Join the waitlist and we’ll let you know as soon as it’s on the App Store.</p>
 					<form class="contact__form" effect__fadeItem @submit.prevent="subscribe">
 						<label for="waitlist-email" class="contact__hidden">Email address</label>
 						<input id="waitlist-email" v-model="email" class="contact__input text-large" type="email" name="email" placeholder="Enter your email" autocomplete="email" required :disabled="status === 'sending'">
@@ -50,11 +50,12 @@ async function subscribe() {
 						<button class="contact__submit monospace" type="submit" :disabled="status === 'sending'">{{ status === 'sending' ? 'Joining…' : 'Join the waitlist' }}</button>
 					</form>
 					<p class="contact__message monospace" :class="`contact__message--${status}`" role="status">{{ message }}</p>
-					<p class="text-large" data-splitting>In the meantime, you can try a very early build through Apple’s TestFlight. For now it’s UI only, using sample data, so no real bitcoin is involved. If you have a question or just want to say hello, get in touch.</p>
+					<p class="text-large" data-splitting>In the meantime, you can try the beta through Apple’s TestFlight. It’s a real wallet using real bitcoin, so please only use an amount you can afford to lose. If you have a question or just want to say hello, get in touch.</p>
 					<div class="contact__action">
 						<a :href="TESTFLIGHT_URL" class="contact__link text-large hover_effect" effect__fadeItem target="_blank" rel="noopener"><span>Join the Glid beta (TestFlight)</span></a>
-						<a href="/screens" class="contact__link text-large hover_effect" effect__fadeItem><span>View all Screens</span></a>
-						<a href="mailto:wbbr.co@gmail.com" class="contact__link text-large hover_effect" effect__fadeItem><span>Get in touch</span></a>
+						<a :href="GITHUB_URL" class="contact__link text-large hover_effect" effect__fadeItem target="_blank" rel="noopener"><span>View the code on GitHub</span></a>
+							<a href="/screens" class="contact__link text-large hover_effect" effect__fadeItem><span>View all Screens</span></a>
+						<a href="mailto:hello@stud.house" class="contact__link text-large hover_effect" effect__fadeItem><span>Get in touch</span></a>
 					</div>
 				</div>
 			</div>
