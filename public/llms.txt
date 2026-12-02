@@ -6,7 +6,7 @@
 
 The TestFlight beta is a working, non-custodial wallet. Wallet keys and the recovery phrase are made and kept on the phone (in its Keychain) and are never sent to Glid. Payments are approved with Face ID, Touch ID or a PIN. An optional iCloud backup is encrypted on the phone with a password only the person knows. Glid asks public Bitcoin servers (currently Blockstream and mempool.space) about the wallet's addresses to show balances and send payments. Glid has no accounts, advertising or analytics in the app. Use only an amount you can afford to lose: it is beta software, payments cannot be reversed, and a lost recovery phrase or backup password cannot be recovered. No App Store release date has been announced. A waitlist is available on every page.
 
-Not in the beta yet: saved contacts and labels, exporting history, payment requests, speeding up a stuck payment, custom fees and Lightning.
+What the beta can't do: it works on the Bitcoin network only, with no saved contacts, history export, payment requests, speeding up a stuck payment or custom fees. The history shows the last six months.
 
 Glid is described as open-code. The app code is public for inspection and auditing, at https://github.com/lewiswebber/glid. The app uses Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0), which allows reading, sharing and building on the code for non-commercial purposes with credit; third-party components keep their own licences. The Glid name and logo are excluded, and forks must use another name and logo. The website code uses the same licence; original images and branding are reserved.
 
