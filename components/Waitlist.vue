@@ -55,6 +55,7 @@ async function subscribe() {
 						<a :href="TESTFLIGHT_URL" class="contact__link text-large hover_effect" effect__fadeItem target="_blank" rel="noopener"><span>Join the Glid beta (TestFlight)</span></a>
 						<a :href="GITHUB_URL" class="contact__link text-large hover_effect" effect__fadeItem target="_blank" rel="noopener"><span>View the code on GitHub</span></a>
 							<a href="/screens" class="contact__link text-large hover_effect" effect__fadeItem><span>View all Screens</span></a>
+						<a href="https://www.instagram.com/glid.cash/" class="contact__link text-large hover_effect" effect__fadeItem target="_blank" rel="noopener"><span>Instagram</span></a>
 						<a href="mailto:hello@stud.house" class="contact__link text-large hover_effect" effect__fadeItem><span>Get in touch</span></a>
 					</div>
 				</div>
