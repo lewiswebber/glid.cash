@@ -13,7 +13,7 @@ export const seoPages = {
 		title: 'Glid Screens — iPhone Wallet Design & Flows',
 		image: '/og-screens.jpg',
 		imageAlt: 'Glid iPhone wallet screens',
-		description: 'Explore Glid’s iPhone wallet screens with sample data. Browse themes, light and dark appearances, wallet setup, payments and security flows.'
+		description: 'Explore Glid’s iPhone wallet screens with sample data. Browse themes, light and dark appearances, wallet setup, payments, contacts, iCloud backup and security flows.'
 	},
 	'/faqs': {
 		title: 'Glid FAQs — Bitcoin Wallet & TestFlight Beta',

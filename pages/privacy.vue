@@ -10,7 +10,7 @@ usePageSeo('/privacy')
 				<div class="layout__third" aria-hidden="true" />
 				<article class="layout__second">
 					<h1>Privacy Policy</h1>
-					<p class="monospace opacity__50">Last updated: 1 December 2026</p>
+					<p class="monospace opacity__50">Last updated: 11 December 2026</p>
 					<p>
 						Glid is provided by STUD LONDON LTD (“we”, “our”, or “us”). This policy covers
 						glid.cash, the Glid iOS app, currently available as a beta through TestFlight, and
@@ -34,7 +34,8 @@ usePageSeo('/privacy')
 
 					<h2 class="monospace opacity__50">002. Information on Your Device</h2>
 					<p>
-						The app saves on your device your wallets (their names, order and colours), the
+						The app saves on your device your wallets (their names, order and colours), your
+						contacts (names you save against Bitcoin addresses), the
 						balances and history it has read from the network, and your preferences, such as
 						appearance, display currency and how long the app can be left before it locks. Your
 						PIN is kept only as a salted hash in the Keychain, never as the PIN itself. If you
@@ -69,21 +70,23 @@ usePageSeo('/privacy')
 
 					<h2 class="monospace opacity__50">004. iCloud Backup</h2>
 					<p>
-						If you choose to back up a wallet, the app encrypts its recovery phrase on your
-						device with a password you choose, before anything leaves your phone, and keeps the
-						encrypted copy in your own iCloud (CloudKit’s private database for the Glid
+						If you choose to turn on the iCloud backup, the app makes one backup of all your
+						wallets (their recovery phrases, names and colours) and your contacts. It is
+						encrypted on your device with a password you choose, before anything leaves your
+						phone, and kept in your own iCloud (CloudKit’s private database for the Glid
 						container). Without your password, neither we nor Apple can read it, and we cannot
-						recover a forgotten password.
+						recover a forgotten password. Your phone keeps a key made from the password, never
+						the password itself, in its Keychain so the backup can update itself.
 					</p>
 					<p>
-						Stored beside the encrypted copy, and not encrypted, are the wallet’s name, its
-						theme and colours, which Bitcoin network it is for, and when the backup was made.
-						This lets the list of backups show them before you enter a password. We have no
-						access to your iCloud; Apple’s terms and privacy policy apply to that storage.
-						Removing a wallet from the app does not delete its backup. You can delete backups in
-						the app under Security settings, Manage iCloud backups, or in your iCloud settings.
+						Apart from the encrypted contents, iCloud holds only when the backup was made and
+						which Bitcoin network it is for. We have no access to your iCloud; Apple’s terms and
+						privacy policy apply to that storage. Removing a wallet from the app does not
+						remove it from the backup: you can delete it there, or turn the backup off, which
+						deletes it, in the app under iCloud backup. Backups made by earlier beta versions,
+						one for each wallet, also keep that wallet’s name and colours unencrypted beside the
+						encrypted copy; they are listed under Older backups until you delete them.
 					</p>
-
 					<h2 class="monospace opacity__50">005. TestFlight</h2>
 					<p>
 						Apple automatically collects crash logs and beta usage information and shares them
@@ -151,7 +154,7 @@ usePageSeo('/privacy')
 						Deleting the app removes its settings and saved wallet records from your device, but
 						iOS may keep a wallet’s keys in the Keychain, so a reinstalled Glid can offer to
 						bring those wallets back. To remove them for good, remove the wallet in the app, or
-						use Security settings, Manage backups, Wallets on this iPhone. Deleting the app does
+						use Settings, Wallets on this phone. Deleting the app does
 						not delete information already shared through TestFlight or email, or any iCloud
 						backup. No method of electronic storage or internet transmission is completely
 						secure.

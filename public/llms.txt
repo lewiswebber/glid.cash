@@ -4,9 +4,9 @@
 
 ## Current product
 
-The TestFlight beta is a working, non-custodial wallet. Wallet keys and the recovery phrase are made and kept on the phone (in its Keychain) and are never sent to Glid. Payments are approved with Face ID, Touch ID or a PIN. An optional iCloud backup is encrypted on the phone with a password only the person knows. Glid asks public Bitcoin servers (currently Blockstream and mempool.space) about the wallet's addresses to show balances and send payments. Glid has no accounts, advertising or analytics in the app. Use only an amount you can afford to lose: it is beta software, payments cannot be reversed, and a lost recovery phrase or backup password cannot be recovered. No App Store release date has been announced. A waitlist is available on every page.
+The TestFlight beta is a working, non-custodial wallet. Wallet keys and the recovery phrase are made and kept on the phone (in its Keychain) and are never sent to Glid. Payments are approved with Face ID, Touch ID or a PIN. Contacts (a name saved against an address) are kept on the phone. An optional iCloud backup of all the wallets and contacts is encrypted on the phone with a password only the person knows. Glid asks public Bitcoin servers (currently Blockstream and mempool.space) about the wallet's addresses to show balances and send payments. Glid has no accounts, advertising or analytics in the app. Use only an amount you can afford to lose: it is beta software, payments cannot be reversed, and a lost recovery phrase or backup password cannot be recovered. No App Store release date has been announced. A waitlist is available on every page.
 
-What the beta can't do: it works on the Bitcoin network only, with no saved contacts, history export, payment requests, speeding up a stuck payment or custom fees. The history shows the last six months.
+What the beta can't do: it works on the Bitcoin network only, with no history export, payment requests, speeding up a stuck payment or custom fees. The history shows the last six months.
 
 Glid is described as open-code. The app code is public for inspection and auditing, at https://github.com/lewiswebber/glid. The app uses Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0), which allows reading, sharing and building on the code for non-commercial purposes with credit; third-party components keep their own licences. The Glid name and logo are excluded, and forks must use another name and logo. The website code uses the same licence; original images and branding are reserved.
 
@@ -14,9 +14,9 @@ Glid is described as open-code. The app code is public for inspection and auditi
 
 - [Glid](https://glid.cash/): Product introduction, design previews and the waitlist.
 - [Screens](https://glid.cash/screens): App screens and flows, captured with sample data, with theme, colour and dark/light appearance controls.
-- [FAQs](https://glid.cash/faqs): Questions about Glid, the beta, keys and backups, fees, open code and feedback.
+- [FAQs](https://glid.cash/faqs): Questions about Glid, the beta, contacts, keys and backups, fees, open code and feedback.
 - [TestFlight beta](https://testflight.apple.com/join/46EBt3te): Try the beta wallet. It uses real bitcoin.
-- [Source code](https://github.com/lewiswebber/glid): The open-code repository, with the security notes and the plan.
+- [Source code](https://github.com/lewiswebber/glid): The open-code repository, with the security notes.
 - [Get in touch](mailto:hello@stud.house): Product questions, feedback and security reports. Do not send your recovery phrase or other sensitive wallet information.
 
 ## Legal

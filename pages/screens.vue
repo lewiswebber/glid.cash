@@ -5,11 +5,12 @@ usePageSeo('/screens')
 
 const { $scrollToSection } = useNuxtApp()
 const mode = ref('dark')
-const theme = ref('color')
+const theme = ref('solid')
 const variant = ref('sky')
 const selectedSection = ref('themes')
 const themes = [
-	{ id: 'color', label: 'Color' },
+	{ id: 'solid', label: 'Solid' },
+	{ id: 'gradient', label: 'Gradient' },
 	{ id: 'glow', label: 'Glow' },
 	{ id: 'wave', label: 'Wave' }
 ]
@@ -74,7 +75,7 @@ function goToSection(event, id) {
 				<div class="screens-page__content">
 					<section id="themes" class="screens-page__section" aria-labelledby="screens-themes-title">
 						<h1 id="screens-themes-title" class="text-title">Themes</h1>
-						<p class="screens-page__summary">Three themes with five colour variants each. Explore wallet home, transactions, sending and receiving in your chosen appearance. Glow and Wave animate in the app; these screenshots capture a still moment.</p>
+						<p class="screens-page__summary">Four themes with five colour variants each. Explore wallet home, transactions, sending and receiving in your chosen appearance. Glow and Wave animate in the app; these screenshots capture a still moment.</p>
 						<div class="screens-page__pickers">
 							<div class="screens-page__picker monospace" role="group" aria-label="Theme">
 								<button v-for="option in themes" :key="option.id" type="button" :aria-pressed="theme === option.id" @click="theme = option.id">{{ option.label }}</button>

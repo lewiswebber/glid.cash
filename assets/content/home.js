@@ -12,13 +12,13 @@ export const features = {
 		title: 'Every payment, in plain English',
 		paragraphs: [
 			"A payment should still make sense when you come back to it months later. Every transaction shows what it was worth in your currency on the day it happened, so you can recognise it when you look back.",
-			"That same clarity carries through to getting paid: share a QR code or your address, and see the payment arrive in your history."
+			"Save the people you pay as contacts, and their names appear in your history instead of long addresses. That same clarity carries through to getting paid: share a QR code or your address, and see the payment arrive in your history."
 		]
 	}, {
 		title: 'Calm by design',
 		paragraphs: [
 			"Taking care of your own bitcoin can feel like a big step. Glid makes that first move easier to understand, with a straightforward backup experience and keys that stay on your phone, under your control.",
-			"A PIN and Face ID keep the app locked, every payment needs your approval, and an encrypted iCloud backup means a lost phone doesn’t have to mean lost bitcoin."
+			"A PIN and Face ID keep the app locked, every payment needs your approval, and one encrypted iCloud backup for all your wallets and contacts means a lost phone doesn’t have to mean lost bitcoin."
 		]
 	}, {
 		title: 'Free and open',
@@ -54,7 +54,7 @@ export const design = {
 		title: 'Payments Made Simple',
 		paragraphs: [
 			"Paste an address or scan a QR code, choose how much, and you’re ready to go. Amounts show in your own currency, so you always know what you’re sending.",
-			"There’s no jargon to decode along the way, just a clear check before anything leaves your wallet. Afterwards, the payment sits in your history with what it was worth on the day, easy to recognise when you look back."
+			"Save the people you pay as contacts, then pick a name instead of pasting an address. A clear check comes before anything leaves your wallet, and afterwards the payment sits in your history under their name, with what it was worth on the day."
 		],
 		alt: 'Glid transactions list, then starting a payment by entering a Bitcoin address',
 		gradient: ['#7c7c7c', '#88441e']
@@ -64,7 +64,7 @@ export const design = {
 		title: 'Calm by Design',
 		paragraphs: [
 			"Taking care of your own bitcoin can feel like a big step. Glid makes that first move easier to understand, with a straightforward backup experience and keys that stay on your phone, under your control.",
-			"A PIN and Face ID keep the app locked, every payment needs your approval, and an encrypted iCloud backup means a lost phone doesn’t have to mean lost bitcoin."
+			"A PIN and Face ID keep the app locked, every payment needs your approval, and one encrypted iCloud backup for all your wallets and contacts means a lost phone doesn’t have to mean lost bitcoin."
 		],
 		alt: 'Glid wallet setup: choosing and confirming a PIN',
 		gradient: ['#bbbbbb', '#517386']

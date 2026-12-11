@@ -42,7 +42,7 @@
     {
       "id": "create",
       "title": "Create a wallet",
-      "summary": "PIN, Face ID or Touch ID, a name, then a backup: in iCloud, encrypted with a password, or by writing the phrase down.",
+      "summary": "PIN, Face ID or Touch ID, a name, then a backup: all your wallets in iCloud, locked with a password only you know, or the recovery phrase written down.",
       "screens": [
         {
           "id": "create-01-pin",
@@ -110,7 +110,7 @@
         },
         {
           "id": "create-06-backup-choice",
-          "caption": "Back up on iCloud, or manually.",
+          "caption": "Back up to iCloud, or write down the recovery phrase.",
           "files": {
             "dark": "/img/screens/create-06-backup-choice-dark.jpg",
             "light": "/img/screens/create-06-backup-choice-light.jpg"
@@ -118,7 +118,7 @@
         },
         {
           "id": "create-07-icloud-password",
-          "caption": "iCloud backups are encrypted on the phone with a password of the person's own.",
+          "caption": "The wallets are locked on the phone with a password of the person's own before they go to iCloud.",
           "files": {
             "dark": "/img/screens/create-07-icloud-password-dark.jpg",
             "light": "/img/screens/create-07-icloud-password-light.jpg"
@@ -181,6 +181,22 @@
           }
         },
         {
+          "id": "create-12-added-to-backup-confetti",
+          "caption": "With the iCloud backup already on, a new wallet goes straight into it.",
+          "files": {
+            "dark": "/img/screens/create-12-added-to-backup-confetti-dark.jpg",
+            "light": "/img/screens/create-12-added-to-backup-confetti-light.jpg"
+          }
+        },
+        {
+          "id": "create-12b-added-to-backup-done",
+          "caption": "Continue, or write the recovery phrase down as well.",
+          "files": {
+            "dark": "/img/screens/create-12b-added-to-backup-done-dark.jpg",
+            "light": "/img/screens/create-12b-added-to-backup-done-light.jpg"
+          }
+        },
+        {
           "id": "create-11-setting-up-a",
           "caption": "Setting up the wallet: the first scan, shown in jumps of ten per cent.",
           "files": {
@@ -225,7 +241,7 @@
     {
       "id": "import",
       "title": "Import a wallet",
-      "summary": "From an iCloud backup, or from the twelve-word recovery phrase.",
+      "summary": "From the iCloud backup, or from the twelve-word recovery phrase.",
       "screens": [
         {
           "id": "import-01-where-from",
@@ -236,24 +252,8 @@
           }
         },
         {
-          "id": "import-02-icloud-list",
-          "caption": "The backups in the person's iCloud.",
-          "files": {
-            "dark": "/img/screens/import-02-icloud-list-dark.jpg",
-            "light": "/img/screens/import-02-icloud-list-light.jpg"
-          }
-        },
-        {
-          "id": "import-02b-icloud-empty",
-          "caption": "With none, an empty state.",
-          "files": {
-            "dark": "/img/screens/import-02b-icloud-empty-dark.jpg",
-            "light": "/img/screens/import-02b-icloud-empty-light.jpg"
-          }
-        },
-        {
           "id": "import-03-icloud-password",
-          "caption": "Open a backup with its password.",
+          "caption": "Open the iCloud backup with its password.",
           "files": {
             "dark": "/img/screens/import-03-icloud-password-dark.jpg",
             "light": "/img/screens/import-03-icloud-password-light.jpg"
@@ -265,6 +265,14 @@
           "files": {
             "dark": "/img/screens/import-03b-wrong-password-dark.jpg",
             "light": "/img/screens/import-03b-wrong-password-light.jpg"
+          }
+        },
+        {
+          "id": "import-04-pick-wallets",
+          "caption": "Pick the wallets to bring back.",
+          "files": {
+            "dark": "/img/screens/import-04-pick-wallets-dark.jpg",
+            "light": "/img/screens/import-04-pick-wallets-light.jpg"
           }
         },
         {
@@ -371,7 +379,7 @@
         },
         {
           "id": "home-03-transaction-details-sent",
-          "caption": "A payment sent.",
+          "caption": "A payment sent, with the fee and the total.",
           "files": {
             "dark": "/img/screens/home-03-transaction-details-sent-dark.jpg",
             "light": "/img/screens/home-03-transaction-details-sent-light.jpg"
@@ -421,22 +429,62 @@
     {
       "id": "send",
       "title": "Send",
-      "summary": "Address, amount, review, slide to send.",
+      "summary": "Address, amount, review, slide to send. Contacts can be picked, and a new address saved while sending.",
       "screens": [
         {
           "id": "send-01-address",
-          "caption": "Paste, scan or type an address.",
+          "caption": "Paste, scan or type an address, or choose a contact.",
           "files": {
             "dark": "/img/screens/send-01-address-dark.jpg",
             "light": "/img/screens/send-01-address-light.jpg"
           }
         },
         {
+          "id": "send-08-contacts",
+          "caption": "Choose a contact: the other wallets first, then the saved contacts.",
+          "files": {
+            "dark": "/img/screens/send-08-contacts-dark.jpg",
+            "light": "/img/screens/send-08-contacts-light.jpg"
+          }
+        },
+        {
+          "id": "send-09-contact-chosen",
+          "caption": "The contact's name sits under the address.",
+          "files": {
+            "dark": "/img/screens/send-09-contact-chosen-dark.jpg",
+            "light": "/img/screens/send-09-contact-chosen-light.jpg"
+          }
+        },
+        {
           "id": "send-02-address-typed",
-          "caption": "An address typed in.",
+          "caption": "A new address, with the option to save it to contacts.",
           "files": {
             "dark": "/img/screens/send-02-address-typed-dark.jpg",
             "light": "/img/screens/send-02-address-typed-light.jpg"
+          }
+        },
+        {
+          "id": "send-02b-save-to-contacts-ticked",
+          "caption": "Save to contacts, ticked.",
+          "files": {
+            "dark": "/img/screens/send-02b-save-to-contacts-ticked-dark.jpg",
+            "light": "/img/screens/send-02b-save-to-contacts-ticked-light.jpg"
+          }
+        },
+        {
+          "id": "send-02c-contact-name",
+          "caption": "Name the contact.",
+          "files": {
+            "dark": "/img/screens/send-02c-contact-name-dark.jpg",
+            "light": "/img/screens/send-02c-contact-name-light.jpg"
+          }
+        },
+        {
+          "id": "send-02d-contact-name-typed",
+          "caption": "A name typed.",
+          "files": {
+            "dark": "/img/screens/send-02d-contact-name-typed-dark.jpg",
+            "light": "/img/screens/send-02d-contact-name-typed-light.jpg"
           }
         },
         {
@@ -456,11 +504,27 @@
           }
         },
         {
+          "id": "send-04b-amount-contact",
+          "caption": "Paying a contact: the header says who.",
+          "files": {
+            "dark": "/img/screens/send-04b-amount-contact-dark.jpg",
+            "light": "/img/screens/send-04b-amount-contact-light.jpg"
+          }
+        },
+        {
           "id": "send-05-review",
           "caption": "Review: the fee and the total.",
           "files": {
             "dark": "/img/screens/send-05-review-dark.jpg",
             "light": "/img/screens/send-05-review-light.jpg"
+          }
+        },
+        {
+          "id": "send-05b-review-contact",
+          "caption": "The review shows the contact's name, with the address under it.",
+          "files": {
+            "dark": "/img/screens/send-05b-review-contact-dark.jpg",
+            "light": "/img/screens/send-05b-review-contact-light.jpg"
           }
         },
         {
@@ -503,7 +567,7 @@
       "screens": [
         {
           "id": "manager-01-wallet-list",
-          "caption": "All wallets, reorderable by hold and drag.",
+          "caption": "All wallets, reorderable by hold and drag, with the iCloud backup and Settings below.",
           "files": {
             "dark": "/img/screens/manager-01-wallet-list-dark.jpg",
             "light": "/img/screens/manager-01-wallet-list-light.jpg"
@@ -511,18 +575,10 @@
         },
         {
           "id": "manager-02-wallet-page",
-          "caption": "One wallet: its settings, backup and secret phrase.",
+          "caption": "One wallet: its look, address, iCloud backup and recovery phrase.",
           "files": {
             "dark": "/img/screens/manager-02-wallet-page-dark.jpg",
             "light": "/img/screens/manager-02-wallet-page-light.jpg"
-          }
-        },
-        {
-          "id": "manager-03-display-currency",
-          "caption": "The display currency.",
-          "files": {
-            "dark": "/img/screens/manager-03-display-currency-dark.jpg",
-            "light": "/img/screens/manager-03-display-currency-light.jpg"
           }
         },
         {
@@ -535,7 +591,7 @@
         },
         {
           "id": "switcher-01-theme-switcher",
-          "caption": "Hold the home screen: the theme switcher.",
+          "caption": "Hold the home screen: the theme switcher, with four themes.",
           "files": {
             "dark": "/img/screens/switcher-01-theme-switcher-dark.jpg",
             "light": "/img/screens/switcher-01-theme-switcher-light.jpg"
@@ -544,48 +600,238 @@
       ]
     },
     {
-      "id": "security",
-      "title": "Security settings",
-      "summary": "PIN, biometrics, App Lock, and what is kept in iCloud and on the phone.",
+      "id": "icloud",
+      "title": "iCloud backup",
+      "summary": "One backup holds every wallet and contact, locked with a password only the person knows. The page, its password, and what is in it.",
       "screens": [
         {
-          "id": "security-01-settings",
-          "caption": "Security settings.",
+          "id": "icloud-01-backup-on",
+          "caption": "The backup is on: when it was last made, and how to change its password.",
           "files": {
-            "dark": "/img/screens/security-01-settings-dark.jpg",
-            "light": "/img/screens/security-01-settings-light.jpg"
+            "dark": "/img/screens/icloud-01-backup-on-dark.jpg",
+            "light": "/img/screens/icloud-01-backup-on-light.jpg"
           }
         },
         {
-          "id": "security-05-change-pin",
+          "id": "icloud-03-wallets-in-icloud",
+          "caption": "The wallets in the backup: those on this phone, and those only in iCloud.",
+          "files": {
+            "dark": "/img/screens/icloud-03-wallets-in-icloud-dark.jpg",
+            "light": "/img/screens/icloud-03-wallets-in-icloud-light.jpg"
+          }
+        },
+        {
+          "id": "icloud-04-wallet-info-sheet",
+          "caption": "A wallet's details.",
+          "files": {
+            "dark": "/img/screens/icloud-04-wallet-info-sheet-dark.jpg",
+            "light": "/img/screens/icloud-04-wallet-info-sheet-light.jpg"
+          }
+        },
+        {
+          "id": "icloud-05-delete-wallet-sheet",
+          "caption": "Deleting a removed wallet from the backup says what it means first.",
+          "files": {
+            "dark": "/img/screens/icloud-05-delete-wallet-sheet-dark.jpg",
+            "light": "/img/screens/icloud-05-delete-wallet-sheet-light.jpg"
+          }
+        },
+        {
+          "id": "icloud-02-change-password",
+          "caption": "Change the password.",
+          "files": {
+            "dark": "/img/screens/icloud-02-change-password-dark.jpg",
+            "light": "/img/screens/icloud-02-change-password-light.jpg"
+          }
+        },
+        {
+          "id": "icloud-02b-password-strong",
+          "caption": "Strong.",
+          "files": {
+            "dark": "/img/screens/icloud-02b-password-strong-dark.jpg",
+            "light": "/img/screens/icloud-02b-password-strong-light.jpg"
+          }
+        },
+        {
+          "id": "icloud-02c-password-confirm",
+          "caption": "Type it again.",
+          "files": {
+            "dark": "/img/screens/icloud-02c-password-confirm-dark.jpg",
+            "light": "/img/screens/icloud-02c-password-confirm-light.jpg"
+          }
+        },
+        {
+          "id": "icloud-02c-password-confirm-typed",
+          "caption": "Change password wakes up once the two match.",
+          "files": {
+            "dark": "/img/screens/icloud-02c-password-confirm-typed-dark.jpg",
+            "light": "/img/screens/icloud-02c-password-confirm-typed-light.jpg"
+          }
+        },
+        {
+          "id": "icloud-02d-password-changed",
+          "caption": "Back on the page, with a toast.",
+          "files": {
+            "dark": "/img/screens/icloud-02d-password-changed-dark.jpg",
+            "light": "/img/screens/icloud-02d-password-changed-light.jpg"
+          }
+        },
+        {
+          "id": "icloud-06-turn-off-sheet",
+          "caption": "Turning the backup off deletes it from iCloud, and says so first.",
+          "files": {
+            "dark": "/img/screens/icloud-06-turn-off-sheet-dark.jpg",
+            "light": "/img/screens/icloud-06-turn-off-sheet-light.jpg"
+          }
+        },
+        {
+          "id": "icloud-07-backup-off",
+          "caption": "With the backup off: one line on what it is.",
+          "files": {
+            "dark": "/img/screens/icloud-07-backup-off-dark.jpg",
+            "light": "/img/screens/icloud-07-backup-off-light.jpg"
+          }
+        },
+        {
+          "id": "icloud-08-password-weak",
+          "caption": "Turning it on: a password of the person's own.",
+          "files": {
+            "dark": "/img/screens/icloud-08-password-weak-dark.jpg",
+            "light": "/img/screens/icloud-08-password-weak-light.jpg"
+          }
+        },
+        {
+          "id": "icloud-10-backed-up",
+          "caption": "Backed up.",
+          "files": {
+            "dark": "/img/screens/icloud-10-backed-up-dark.jpg",
+            "light": "/img/screens/icloud-10-backed-up-light.jpg"
+          }
+        },
+        {
+          "id": "icloud-11-backed-up-done",
+          "caption": "Continue to the backup page.",
+          "files": {
+            "dark": "/img/screens/icloud-11-backed-up-done-dark.jpg",
+            "light": "/img/screens/icloud-11-backed-up-done-light.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "Settings",
+      "summary": "Contacts and currency, security, and the wallets whose keys this phone holds.",
+      "screens": [
+        {
+          "id": "settings-01-settings",
+          "caption": "Contacts, display currency, PIN, Face ID, App Lock, and the wallets on this phone.",
+          "files": {
+            "dark": "/img/screens/settings-01-settings-dark.jpg",
+            "light": "/img/screens/settings-01-settings-light.jpg"
+          }
+        },
+        {
+          "id": "manager-03-display-currency",
+          "caption": "The display currency.",
+          "files": {
+            "dark": "/img/screens/manager-03-display-currency-dark.jpg",
+            "light": "/img/screens/manager-03-display-currency-light.jpg"
+          }
+        },
+        {
+          "id": "settings-02-change-pin",
           "caption": "Change PIN.",
           "files": {
-            "dark": "/img/screens/security-05-change-pin-dark.jpg",
-            "light": "/img/screens/security-05-change-pin-light.jpg"
+            "dark": "/img/screens/settings-02-change-pin-dark.jpg",
+            "light": "/img/screens/settings-02-change-pin-light.jpg"
           }
         },
         {
-          "id": "security-02-manage-icloud-backups",
-          "caption": "Every backup in the person's iCloud.",
+          "id": "settings-03-wallets-on-this-phone",
+          "caption": "The wallets in Glid, and any other whose keys this phone holds.",
           "files": {
-            "dark": "/img/screens/security-02-manage-icloud-backups-dark.jpg",
-            "light": "/img/screens/security-02-manage-icloud-backups-light.jpg"
+            "dark": "/img/screens/settings-03-wallets-on-this-phone-dark.jpg",
+            "light": "/img/screens/settings-03-wallets-on-this-phone-light.jpg"
           }
         },
         {
-          "id": "security-03-remove-backup-sheet",
-          "caption": "Removing a backup says what it means first.",
+          "id": "settings-04-wallet-info-sheet",
+          "caption": "A wallet that isn't active in Glid.",
           "files": {
-            "dark": "/img/screens/security-03-remove-backup-sheet-dark.jpg",
-            "light": "/img/screens/security-03-remove-backup-sheet-light.jpg"
+            "dark": "/img/screens/settings-04-wallet-info-sheet-dark.jpg",
+            "light": "/img/screens/settings-04-wallet-info-sheet-light.jpg"
           }
         },
         {
-          "id": "security-04-wallets-on-this-phone",
-          "caption": "The wallets whose keys this phone holds.",
+          "id": "settings-05-remove-from-phone-sheet",
+          "caption": "Removing one deletes its keys from the phone, and says so first.",
           "files": {
-            "dark": "/img/screens/security-04-wallets-on-this-phone-dark.jpg",
-            "light": "/img/screens/security-04-wallets-on-this-phone-light.jpg"
+            "dark": "/img/screens/settings-05-remove-from-phone-sheet-dark.jpg",
+            "light": "/img/screens/settings-05-remove-from-phone-sheet-light.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "contacts",
+      "title": "Contacts",
+      "summary": "A name saved against a public address: it holds no key and needs no account. The person's own wallets are in the list too.",
+      "screens": [
+        {
+          "id": "contacts-01-list",
+          "caption": "The contacts, with the person's own wallets first.",
+          "files": {
+            "dark": "/img/screens/contacts-01-list-dark.jpg",
+            "light": "/img/screens/contacts-01-list-light.jpg"
+          }
+        },
+        {
+          "id": "contacts-02-contact-page",
+          "caption": "A contact: their address and every payment to them.",
+          "files": {
+            "dark": "/img/screens/contacts-02-contact-page-dark.jpg",
+            "light": "/img/screens/contacts-02-contact-page-light.jpg"
+          }
+        },
+        {
+          "id": "contacts-03-own-wallet-page",
+          "caption": "One of the person's own wallets.",
+          "files": {
+            "dark": "/img/screens/contacts-03-own-wallet-page-dark.jpg",
+            "light": "/img/screens/contacts-03-own-wallet-page-light.jpg"
+          }
+        },
+        {
+          "id": "contacts-04-add-address",
+          "caption": "Add a contact: the address first.",
+          "files": {
+            "dark": "/img/screens/contacts-04-add-address-dark.jpg",
+            "light": "/img/screens/contacts-04-add-address-light.jpg"
+          }
+        },
+        {
+          "id": "contacts-05-add-address-typed",
+          "caption": "Next wakes up once the address is valid.",
+          "files": {
+            "dark": "/img/screens/contacts-05-add-address-typed-dark.jpg",
+            "light": "/img/screens/contacts-05-add-address-typed-light.jpg"
+          }
+        },
+        {
+          "id": "contacts-06-add-name",
+          "caption": "Then the name.",
+          "files": {
+            "dark": "/img/screens/contacts-06-add-name-dark.jpg",
+            "light": "/img/screens/contacts-06-add-name-light.jpg"
+          }
+        },
+        {
+          "id": "contacts-07-added",
+          "caption": "Added, and in the list.",
+          "files": {
+            "dark": "/img/screens/contacts-07-added-dark.jpg",
+            "light": "/img/screens/contacts-07-added-light.jpg"
           }
         }
       ]
@@ -686,85 +932,165 @@
     }
   ],
   "themes": {
-    "color-sky-home": {
-      "dark": "/img/screens/theme-color-sky-home-dark.jpg",
-      "light": "/img/screens/theme-color-sky-home-light.jpg"
+    "solid-sky-home": {
+      "dark": "/img/screens/theme-solid-sky-home-dark.jpg",
+      "light": "/img/screens/theme-solid-sky-home-light.jpg"
     },
-    "color-sky-card": {
-      "dark": "/img/screens/theme-color-sky-card-dark.jpg",
-      "light": "/img/screens/theme-color-sky-card-light.jpg"
+    "solid-sky-card": {
+      "dark": "/img/screens/theme-solid-sky-card-dark.jpg",
+      "light": "/img/screens/theme-solid-sky-card-light.jpg"
     },
-    "color-sky-send": {
-      "dark": "/img/screens/theme-color-sky-send-dark.jpg",
-      "light": "/img/screens/theme-color-sky-send-light.jpg"
+    "solid-sky-send": {
+      "dark": "/img/screens/theme-solid-sky-send-dark.jpg",
+      "light": "/img/screens/theme-solid-sky-send-light.jpg"
     },
-    "color-sky-receive": {
-      "dark": "/img/screens/theme-color-sky-receive-dark.jpg",
-      "light": "/img/screens/theme-color-sky-receive-light.jpg"
+    "solid-sky-receive": {
+      "dark": "/img/screens/theme-solid-sky-receive-dark.jpg",
+      "light": "/img/screens/theme-solid-sky-receive-light.jpg"
     },
-    "color-sunset-home": {
-      "dark": "/img/screens/theme-color-sunset-home-dark.jpg",
-      "light": "/img/screens/theme-color-sunset-home-light.jpg"
+    "solid-sunset-home": {
+      "dark": "/img/screens/theme-solid-sunset-home-dark.jpg",
+      "light": "/img/screens/theme-solid-sunset-home-light.jpg"
     },
-    "color-sunset-card": {
-      "dark": "/img/screens/theme-color-sunset-card-dark.jpg",
-      "light": "/img/screens/theme-color-sunset-card-light.jpg"
+    "solid-sunset-card": {
+      "dark": "/img/screens/theme-solid-sunset-card-dark.jpg",
+      "light": "/img/screens/theme-solid-sunset-card-light.jpg"
     },
-    "color-sunset-send": {
-      "dark": "/img/screens/theme-color-sunset-send-dark.jpg",
-      "light": "/img/screens/theme-color-sunset-send-light.jpg"
+    "solid-sunset-send": {
+      "dark": "/img/screens/theme-solid-sunset-send-dark.jpg",
+      "light": "/img/screens/theme-solid-sunset-send-light.jpg"
     },
-    "color-sunset-receive": {
-      "dark": "/img/screens/theme-color-sunset-receive-dark.jpg",
-      "light": "/img/screens/theme-color-sunset-receive-light.jpg"
+    "solid-sunset-receive": {
+      "dark": "/img/screens/theme-solid-sunset-receive-dark.jpg",
+      "light": "/img/screens/theme-solid-sunset-receive-light.jpg"
     },
-    "color-graphite-home": {
-      "dark": "/img/screens/theme-color-graphite-home-dark.jpg",
-      "light": "/img/screens/theme-color-graphite-home-light.jpg"
+    "solid-graphite-home": {
+      "dark": "/img/screens/theme-solid-graphite-home-dark.jpg",
+      "light": "/img/screens/theme-solid-graphite-home-light.jpg"
     },
-    "color-graphite-card": {
-      "dark": "/img/screens/theme-color-graphite-card-dark.jpg",
-      "light": "/img/screens/theme-color-graphite-card-light.jpg"
+    "solid-graphite-card": {
+      "dark": "/img/screens/theme-solid-graphite-card-dark.jpg",
+      "light": "/img/screens/theme-solid-graphite-card-light.jpg"
     },
-    "color-graphite-send": {
-      "dark": "/img/screens/theme-color-graphite-send-dark.jpg",
-      "light": "/img/screens/theme-color-graphite-send-light.jpg"
+    "solid-graphite-send": {
+      "dark": "/img/screens/theme-solid-graphite-send-dark.jpg",
+      "light": "/img/screens/theme-solid-graphite-send-light.jpg"
     },
-    "color-graphite-receive": {
-      "dark": "/img/screens/theme-color-graphite-receive-dark.jpg",
-      "light": "/img/screens/theme-color-graphite-receive-light.jpg"
+    "solid-graphite-receive": {
+      "dark": "/img/screens/theme-solid-graphite-receive-dark.jpg",
+      "light": "/img/screens/theme-solid-graphite-receive-light.jpg"
     },
-    "color-forest-home": {
-      "dark": "/img/screens/theme-color-forest-home-dark.jpg",
-      "light": "/img/screens/theme-color-forest-home-light.jpg"
+    "solid-forest-home": {
+      "dark": "/img/screens/theme-solid-forest-home-dark.jpg",
+      "light": "/img/screens/theme-solid-forest-home-light.jpg"
     },
-    "color-forest-card": {
-      "dark": "/img/screens/theme-color-forest-card-dark.jpg",
-      "light": "/img/screens/theme-color-forest-card-light.jpg"
+    "solid-forest-card": {
+      "dark": "/img/screens/theme-solid-forest-card-dark.jpg",
+      "light": "/img/screens/theme-solid-forest-card-light.jpg"
     },
-    "color-forest-send": {
-      "dark": "/img/screens/theme-color-forest-send-dark.jpg",
-      "light": "/img/screens/theme-color-forest-send-light.jpg"
+    "solid-forest-send": {
+      "dark": "/img/screens/theme-solid-forest-send-dark.jpg",
+      "light": "/img/screens/theme-solid-forest-send-light.jpg"
     },
-    "color-forest-receive": {
-      "dark": "/img/screens/theme-color-forest-receive-dark.jpg",
-      "light": "/img/screens/theme-color-forest-receive-light.jpg"
+    "solid-forest-receive": {
+      "dark": "/img/screens/theme-solid-forest-receive-dark.jpg",
+      "light": "/img/screens/theme-solid-forest-receive-light.jpg"
     },
-    "color-sand-home": {
-      "dark": "/img/screens/theme-color-sand-home-dark.jpg",
-      "light": "/img/screens/theme-color-sand-home-light.jpg"
+    "solid-sand-home": {
+      "dark": "/img/screens/theme-solid-sand-home-dark.jpg",
+      "light": "/img/screens/theme-solid-sand-home-light.jpg"
     },
-    "color-sand-card": {
-      "dark": "/img/screens/theme-color-sand-card-dark.jpg",
-      "light": "/img/screens/theme-color-sand-card-light.jpg"
+    "solid-sand-card": {
+      "dark": "/img/screens/theme-solid-sand-card-dark.jpg",
+      "light": "/img/screens/theme-solid-sand-card-light.jpg"
     },
-    "color-sand-send": {
-      "dark": "/img/screens/theme-color-sand-send-dark.jpg",
-      "light": "/img/screens/theme-color-sand-send-light.jpg"
+    "solid-sand-send": {
+      "dark": "/img/screens/theme-solid-sand-send-dark.jpg",
+      "light": "/img/screens/theme-solid-sand-send-light.jpg"
     },
-    "color-sand-receive": {
-      "dark": "/img/screens/theme-color-sand-receive-dark.jpg",
-      "light": "/img/screens/theme-color-sand-receive-light.jpg"
+    "solid-sand-receive": {
+      "dark": "/img/screens/theme-solid-sand-receive-dark.jpg",
+      "light": "/img/screens/theme-solid-sand-receive-light.jpg"
+    },
+    "gradient-sky-home": {
+      "dark": "/img/screens/theme-gradient-sky-home-dark.jpg",
+      "light": "/img/screens/theme-gradient-sky-home-light.jpg"
+    },
+    "gradient-sky-card": {
+      "dark": "/img/screens/theme-gradient-sky-card-dark.jpg",
+      "light": "/img/screens/theme-gradient-sky-card-light.jpg"
+    },
+    "gradient-sky-send": {
+      "dark": "/img/screens/theme-gradient-sky-send-dark.jpg",
+      "light": "/img/screens/theme-gradient-sky-send-light.jpg"
+    },
+    "gradient-sky-receive": {
+      "dark": "/img/screens/theme-gradient-sky-receive-dark.jpg",
+      "light": "/img/screens/theme-gradient-sky-receive-light.jpg"
+    },
+    "gradient-sunset-home": {
+      "dark": "/img/screens/theme-gradient-sunset-home-dark.jpg",
+      "light": "/img/screens/theme-gradient-sunset-home-light.jpg"
+    },
+    "gradient-sunset-card": {
+      "dark": "/img/screens/theme-gradient-sunset-card-dark.jpg",
+      "light": "/img/screens/theme-gradient-sunset-card-light.jpg"
+    },
+    "gradient-sunset-send": {
+      "dark": "/img/screens/theme-gradient-sunset-send-dark.jpg",
+      "light": "/img/screens/theme-gradient-sunset-send-light.jpg"
+    },
+    "gradient-sunset-receive": {
+      "dark": "/img/screens/theme-gradient-sunset-receive-dark.jpg",
+      "light": "/img/screens/theme-gradient-sunset-receive-light.jpg"
+    },
+    "gradient-graphite-home": {
+      "dark": "/img/screens/theme-gradient-graphite-home-dark.jpg",
+      "light": "/img/screens/theme-gradient-graphite-home-light.jpg"
+    },
+    "gradient-graphite-card": {
+      "dark": "/img/screens/theme-gradient-graphite-card-dark.jpg",
+      "light": "/img/screens/theme-gradient-graphite-card-light.jpg"
+    },
+    "gradient-graphite-send": {
+      "dark": "/img/screens/theme-gradient-graphite-send-dark.jpg",
+      "light": "/img/screens/theme-gradient-graphite-send-light.jpg"
+    },
+    "gradient-graphite-receive": {
+      "dark": "/img/screens/theme-gradient-graphite-receive-dark.jpg",
+      "light": "/img/screens/theme-gradient-graphite-receive-light.jpg"
+    },
+    "gradient-forest-home": {
+      "dark": "/img/screens/theme-gradient-forest-home-dark.jpg",
+      "light": "/img/screens/theme-gradient-forest-home-light.jpg"
+    },
+    "gradient-forest-card": {
+      "dark": "/img/screens/theme-gradient-forest-card-dark.jpg",
+      "light": "/img/screens/theme-gradient-forest-card-light.jpg"
+    },
+    "gradient-forest-send": {
+      "dark": "/img/screens/theme-gradient-forest-send-dark.jpg",
+      "light": "/img/screens/theme-gradient-forest-send-light.jpg"
+    },
+    "gradient-forest-receive": {
+      "dark": "/img/screens/theme-gradient-forest-receive-dark.jpg",
+      "light": "/img/screens/theme-gradient-forest-receive-light.jpg"
+    },
+    "gradient-sand-home": {
+      "dark": "/img/screens/theme-gradient-sand-home-dark.jpg",
+      "light": "/img/screens/theme-gradient-sand-home-light.jpg"
+    },
+    "gradient-sand-card": {
+      "dark": "/img/screens/theme-gradient-sand-card-dark.jpg",
+      "light": "/img/screens/theme-gradient-sand-card-light.jpg"
+    },
+    "gradient-sand-send": {
+      "dark": "/img/screens/theme-gradient-sand-send-dark.jpg",
+      "light": "/img/screens/theme-gradient-sand-send-light.jpg"
+    },
+    "gradient-sand-receive": {
+      "dark": "/img/screens/theme-gradient-sand-receive-dark.jpg",
+      "light": "/img/screens/theme-gradient-sand-receive-light.jpg"
     },
     "glow-sky-home": {
       "dark": "/img/screens/theme-glow-sky-home-dark.jpg",
