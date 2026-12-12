@@ -10,7 +10,7 @@ usePageSeo('/privacy')
 				<div class="layout__third" aria-hidden="true" />
 				<article class="layout__second">
 					<h1>Privacy Policy</h1>
-					<p class="monospace opacity__50">Last updated: 11 December 2026</p>
+					<p class="monospace opacity__50">Last updated: 12 December 2026</p>
 					<p>
 						Glid is provided by STUD LONDON LTD (“we”, “our”, or “us”). This policy covers
 						glid.cash, the Glid iOS app, currently available as a beta through TestFlight, and
@@ -53,16 +53,18 @@ usePageSeo('/privacy')
 					<h2 class="monospace opacity__50">003. The Bitcoin Network and Public Servers</h2>
 					<p>
 						To show your balance and history, estimate fees and send payments, the app contacts
-						public Bitcoin servers run by other organisations: currently Blockstream and
-						mempool.space. These servers receive your phone’s IP address and the wallet
+						public Bitcoin servers run by other organisations: currently mempool.space and
+						Blockstream, and, if both are busy or down, mempool.emzy.de, which is run by
+						an independent operator. These servers receive your phone’s IP address and the wallet
 						addresses and transactions it asks about, and a payment you send is passed to them
 						to be broadcast. They are governed by their own privacy policies and may keep logs.
 						We do not operate them and receive none of this information.
 					</p>
 					<p>
-						The app also asks mempool.space for current bitcoin prices in your currency, and for
-						what bitcoin was worth when each of your recent transactions happened, which tells
-						that service roughly when those transactions took place. Bitcoin payments are also
+						The app also asks mempool.space (or mempool.emzy.de, if mempool.space can’t be
+						reached) for current bitcoin prices in your currency, and for what bitcoin was worth
+						when each of your recent transactions happened, which tells that service roughly when
+						those transactions took place. Bitcoin payments are also
 						public by design: anyone can see them on the blockchain, without your name. If we
 						run servers of our own in future, we will update this policy before that changes how
 						your information is handled.
