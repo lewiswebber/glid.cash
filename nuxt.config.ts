@@ -135,6 +135,8 @@ export default defineNuxtConfig({
 		}
 	},
 	routeRules: {
+		'/preview-engine': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+		'/preview-engine/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
 		'/api/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } }
 	},
 	nitro: {

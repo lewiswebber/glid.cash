@@ -52,6 +52,14 @@ This repository is public and part of Glid's open-code project, so this file is 
   - `layout.scss`: `.layout` grid (`__third` 33% / `__second` 66%, 3vw gutters), `.section` (+ `__grey`), `.block`, `.opacity__50`. Remove classes when the last use goes.
   - `main.scss`: root tokens: colours (`--bgcolor`, `--grey`, `--primarycolor`, `--card`, `--success` / `--error` for form feedback), `--radius` (small, e.g. nav pills), `--radius-l` (large cards), `--edge`.
 
+## Standalone preview engine
+
+- `/preview-engine` serves a separate static Vue app sourced from `standalone/preview-engine/`. It has its own HTML document, CSS, fonts, images, phone model and renderer. Do not import website components, styles or assets into it.
+- `scripts/build-preview-engine.mjs` bundles it with Vite into ignored `public/preview-engine/`; npm predev/prebuild/pregenerate hooks run this automatically. After editing the tool during development, run `npm run build:preview-engine` and refresh.
+- The original preview tool’s Scenes and Settings sections, scene playback and settings persistence/import/export are removed. All controls through Download PNG remain.
+- It is unlinked and marked `noindex, nofollow`, with no sitemap or llms entry. It is accessible to anyone with the URL; there is no authentication.
+- To remove it, delete its source folder and build script, generated public folder, package script hooks and preview-engine route rules.
+
 ## Code style
 
 - Indent with tabs, displayed 4 wide (see `.editorconfig`). JSON, Markdown and YAML use 2 spaces.
