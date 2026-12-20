@@ -15,8 +15,16 @@ export const seoPages = {
 		imageAlt: 'Glid iPhone wallet screens',
 		description: 'Explore Glid’s iPhone wallet screens with sample data. Browse themes, light and dark appearances, wallet setup, payments, contacts, iCloud backup and security flows.'
 	},
-	'/faqs': {
-		title: 'Glid FAQs — Bitcoin Wallet & TestFlight Beta',
+	'/features': {
+		title: 'Features — Glid Bitcoin Wallet',
+		description: 'Explore Glid’s multiple wallets, themes, payments in your own currency, contacts, transaction history and encrypted iCloud backup for iPhone.'
+	},
+	'/security': {
+		title: 'Security — Glid Bitcoin Wallet',
+		description: 'How Glid protects your keys on iPhone, checks payments and encrypts your iCloud backup. Learn about privacy and inspect the open code.'
+	},
+	'/support': {
+		title: 'Support — Glid Bitcoin Wallet',
 		description: 'Answers about Glid, the self-custody Bitcoin wallet for iPhone: the TestFlight beta, keys and backup, fees, open code and how to share feedback.'
 	},
 	'/privacy': {
@@ -59,7 +67,7 @@ export function pageSchema(path, categories = []) {
 	const page = seoPages[path]
 	const url = `${siteUrl}${path}`
 	const webpage = {
-		'@type': path === '/faqs' ? 'FAQPage' : path === '/screens' ? 'CollectionPage' : 'WebPage',
+		'@type': path === '/support' ? 'FAQPage' : path === '/screens' ? 'CollectionPage' : 'WebPage',
 		'@id': `${url}#webpage`,
 		url,
 		name: page.title,
@@ -84,7 +92,7 @@ export function pageSchema(path, categories = []) {
 			license: 'https://creativecommons.org/licenses/by-nc/4.0/'
 		})
 	}
-	if (path === '/faqs') {
+	if (path === '/support') {
 		webpage.mainEntity = categories.flatMap((category, categoryIndex) => category.items.map((faq, index) => ({
 			'@type': 'Question',
 			'@id': `${url}#faq-${categoryIndex}-${index}-question`,

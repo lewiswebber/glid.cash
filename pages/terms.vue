@@ -10,7 +10,7 @@ usePageSeo('/terms')
 				<div class="layout__third" aria-hidden="true" />
 				<article class="layout__second">
 					<h1>Terms & <br/>Conditions</h1>
-					<p class="monospace opacity__50">Last updated: 1 December 2026</p>
+					<p class="monospace opacity__50">Last updated: 19 December 2026</p>
 					<p>
 						These terms cover glid.cash and the Glid iOS app, currently in beta through
 						TestFlight, provided by STUD LONDON LTD (“we”, “our”, or “us”). Please read them
@@ -48,8 +48,8 @@ usePageSeo('/terms')
 					<h2 class="monospace opacity__50">003. Beta Software and Risk</h2>
 					<p>
 						The beta may contain errors, crash, show out of date or incorrect information, fail
-						to send a payment, or behave unexpectedly. It depends on public servers and services
-						that we do not control, which can be slow, busy or unavailable. Builds may expire,
+						to send a payment, or behave unexpectedly. It depends on Bitcoin servers (our own and public ones) and services
+						that we do not fully control, which can be slow, busy or unavailable. Builds may expire,
 						features may change, and testing may end before a public release.
 					</p>
 					<p>
@@ -113,7 +113,7 @@ usePageSeo('/terms')
 					<h2 class="monospace opacity__50">007. Privacy and External Services</h2>
 					<p>
 						Our <NuxtLink to="/privacy">Privacy Policy</NuxtLink> explains what stays on your
-						device, what the public Bitcoin servers can see, iCloud backups, TestFlight
+						device, what the Bitcoin servers can see, iCloud backups, TestFlight
 						diagnostics and feedback, website tracking, and correspondence. Please do not
 						include your recovery phrase, private keys, or other sensitive wallet information in
 						feedback or support messages.

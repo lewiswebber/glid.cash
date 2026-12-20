@@ -1,8 +1,22 @@
 <script setup>
+/*
+A pinned, scroll-driven slideshow: the homepage's Design section, and each group on Features.
+contents: { subtitle, slides: [{ title, paragraphs, note?, image, video?, alt, theme, appearance? }] }
+With a video, the image is its poster.
+*/
 const props = defineProps({
 	contents: {
 		type: Object,
 		required: true
+	},
+	id: {
+		type: String,
+		required: true
+	},
+	// ID of a heading outside the component. The card label is then plain text, not an <h2>.
+	labelledby: {
+		type: String,
+		default: ''
 	}
 })
 
@@ -36,6 +50,7 @@ const root = ref(null)
 const sticky = ref(null)
 const videos = ref([])
 const count = computed(() => props.contents.slides.length)
+const singleSlide = computed(() => count.value === 1)
 
 const style = computed(() => ({
 	'--count': count.value,
@@ -102,11 +117,12 @@ function update() {
 	frame = 0
 	const section = root.value
 	if (!section || !sticky.value) return
-	// The sticky's 100svh, not innerHeight, which changes with mobile toolbars.
+	// Use the sticky frame and its header clearance, not the changing innerHeight.
 	const range = section.offsetHeight - sticky.value.offsetHeight
+	const stickyTop = parseFloat(getComputedStyle(sticky.value).top) || 0
 	const rect = section.getBoundingClientRect()
-	const progress = range > 0 ? clamp(-rect.top / range, 0, 1) : 0
-	const position = positionAt(progress)
+	const progress = range > 0 ? clamp((stickyTop - rect.top) / range, 0, 1) : 0
+	const position = singleSlide.value ? 0 : positionAt(progress)
 	const value = position.toFixed(4)
 	// The position clamps at the first/last slide outside the section, so track on-screen separately.
 	const onScreen = rect.bottom > 0 && rect.top < window.innerHeight
@@ -220,8 +236,8 @@ function setUpVideos() {
 
 onMounted(() => {
 	setUpVideos()
-	// Nothing to track when CSS runs the slideshow and there are no videos to control.
-	if (cssTimelines && !controlled) return
+	// A single slide only needs scroll tracking when it has a video to control.
+	if ((singleSlide.value || cssTimelines) && !controlled) return
 	window.addEventListener('scroll', schedule, { passive: true })
 	window.addEventListener('resize', schedule)
 	update()
@@ -239,36 +255,37 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-	<section ref="root" class="design" aria-labelledby="design-title" :style="style">
-		<div ref="sticky" class="design__sticky">
-			<div class="design__media">
-				<div v-for="(slide, index) in contents.slides" :key="slide.screen" class="design__slide" :style="slideStyle(index)">
-					<div class="design__layer" :style="{ '--from': slide.gradient[0], '--via': slide.gradient[1] }">
-						<video v-if="slide.video" ref="videos" class="design__phone" :src="`/img/design/${slide.screen}.mp4`" :poster="`/img/design/${slide.screen}.jpg`" width="1260" height="2736" :data-index="index" :aria-label="slide.alt" muted loop playsinline preload="none" />
-						<picture v-else class="design__phone">
-							<source :srcset="`/img/design/${slide.screen}.avif`" type="image/avif">
-							<img :src="`/img/design/${slide.screen}.jpg`" width="804" height="1748" :alt="slide.alt" fetchpriority="low" decoding="async">
-						</picture>
+	<section :id="id" ref="root" class="slideshow" :class="{ 'slideshow--single': singleSlide }" :aria-labelledby="labelledby || `${id}-title`" :style="style">
+		<div ref="sticky" class="slideshow__sticky">
+			<div class="slideshow__media">
+				<div v-for="(slide, index) in contents.slides" :key="slide.title" class="slideshow__slide" :style="slideStyle(index)">
+					<div class="slideshow__layer" :class="[`gradient__${slide.theme}`, { 'gradient--light': slide.appearance === 'light' }]">
+						<video v-if="slide.video" ref="videos" class="slideshow__phone" :src="slide.video" :poster="slide.image" width="1260" height="2736" :data-index="index" :aria-label="slide.alt" muted loop playsinline preload="none" />
+						<!-- Not lazy: covered slides are clipped, so they would only load as they're revealed. -->
+						<div v-else class="slideshow__phone">
+							<img :src="slide.image" width="630" height="1368" :alt="slide.alt" fetchpriority="low" decoding="async">
+						</div>
 					</div>
 				</div>
 			</div>
-			<div class="design__card">
-				<h2 id="design-title" class="design__label monospace opacity__50" data-splitting effect__titleRandom>{{ contents.subtitle }}</h2>
-				<div class="design__texts">
-					<article v-for="(slide, index) in contents.slides" :key="slide.title" class="design__text" :class="{ 'design__text--first': index === 0, 'design__text--last': index === last }" :style="textStyle(index)">
+			<div class="slideshow__card">
+				<p v-if="labelledby" class="slideshow__label monospace opacity__50">{{ contents.subtitle }}</p>
+				<h2 v-else :id="`${id}-title`" class="slideshow__label monospace opacity__50" data-splitting effect__titleRandom>{{ contents.subtitle }}</h2>
+				<div class="slideshow__texts">
+					<article v-for="(slide, index) in contents.slides" :key="slide.title" class="slideshow__text" :class="{ 'slideshow__text--first': index === 0, 'slideshow__text--last': index === last }" :style="textStyle(index)">
 						<h3 class="text-lead">{{ slide.title }}</h3>
-						<div class="design__description monospace opacity__50">
+						<div class="slideshow__description monospace opacity__50">
 							<p v-for="paragraph in slide.paragraphs" :key="paragraph">{{ paragraph }}</p>
-							<small v-if="slide.note" class="design__note">{{ slide.note }}</small>
+							<small v-if="slide.note" class="slideshow__note">{{ slide.note }}</small>
 						</div>
 					</article>
 				</div>
-				<div class="design__progress monospace" aria-hidden="true">
-					<span class="design__count opacity__50">
-						<span v-for="(slide, index) in contents.slides" :key="slide.screen" class="design__count-number" :class="{ 'design__count-number--first': index === 0, 'design__count-number--last': index === last }" :style="countStyle(index)">{{ pad(index + 1) }}</span>
+				<div v-if="count > 1" class="slideshow__progress monospace" aria-hidden="true">
+					<span class="slideshow__count opacity__50">
+						<span v-for="(slide, index) in contents.slides" :key="slide.title" class="slideshow__count-number" :class="{ 'slideshow__count-number--first': index === 0, 'slideshow__count-number--last': index === last }" :style="countStyle(index)">{{ pad(index + 1) }}</span>
 					</span>
-					<span class="design__bar">
-						<span class="design__bar-fill" :style="fillStyle" />
+					<span class="slideshow__bar">
+						<span class="slideshow__bar-fill" :style="fillStyle" />
 					</span>
 					<span class="opacity__50">{{ pad(count) }}</span>
 				</div>
@@ -284,10 +301,11 @@ onBeforeUnmount(() => {
 Desktop sizes from the Figma 1665 frame, in vw.
 --s is the current slide position; --d is each slide's distance from it (0 = in view).
 */
-.design {
+.slideshow {
 	--s: 0;
 	--index: 0;
 	--gap: 1.2vw;
+	--sticky-top: 0px;
 	position: relative;
 	// The sticky screen, plus the scroll between slides and the hold at either end.
 	height: calc((1 + (var(--count) - 1) * var(--per-slide) + 2 * var(--hold)) * 100svh);
@@ -295,16 +313,20 @@ Desktop sizes from the Figma 1665 frame, in vw.
 
 	&__sticky {
 		position: sticky;
-		top: 0;
+		top: var(--sticky-top);
 		display: grid;
 		grid-template-columns: 513fr 1097fr;
 		gap: var(--gap);
-		height: 100svh;
+		height: calc(100svh - var(--sticky-top));
 		padding: var(--gap);
 	}
 
 	&__media,
 	&__card {
+		--primarycolor: #fff;
+		--grey: #bababa;
+		--card: #282828;
+		color: #fff;
 		border-radius: var(--radius-l);
 	}
 
@@ -338,7 +360,6 @@ Desktop sizes from the Figma 1665 frame, in vw.
 	&__layer {
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(195deg, var(--from) 0%, var(--via) 49.5%, #000 109.6%);
 		transform: translate3d(0, calc(var(--reveal) * -100%), 0);
 		will-change: transform;
 	}
@@ -361,7 +382,7 @@ Desktop sizes from the Figma 1665 frame, in vw.
 			border-radius: calc(var(--screen-height) * 1cqh * 60 / 500);
 		}
 
-		// A video is the frame itself; an image fills its <picture> frame.
+		// A video is the frame itself; an image fills its frame.
 		&:is(video) {
 			display: block;
 			object-fit: cover;
@@ -388,6 +409,17 @@ Desktop sizes from the Figma 1665 frame, in vw.
 
 	&__label {
 		margin-bottom: 4.5vw;
+	}
+
+	@media (min-width: ($break-s + 1px)) {
+		&__card {
+			// Leave extra breathing room below the fixed header.
+			padding-top: calc(var(--edge) + max(4.08vw, 44px) + 1.2vw);
+		}
+
+		&__label {
+			margin-bottom: 1.2vw;
+		}
 	}
 
 	// Slides share one cell, so the column fits the tallest.
@@ -477,7 +509,8 @@ Desktop sizes from the Figma 1665 frame, in vw.
 	bottom; each element's --range-start/--range-end is set in the script.
 	*/
 	@supports (animation-timeline: view()) {
-		view-timeline: --design block;
+		view-timeline: --slideshow block;
+		view-timeline-inset: var(--sticky-top) 0;
 
 		&__slide,
 		&__layer,
@@ -487,28 +520,28 @@ Desktop sizes from the Figma 1665 frame, in vw.
 			animation-duration: auto;
 			animation-timing-function: linear;
 			animation-fill-mode: both;
-			animation-timeline: --design;
+			animation-timeline: --slideshow;
 			animation-range: contain var(--range-start) contain var(--range-end);
 		}
 
 		// The first slide is already in place.
 		&__slide + &__slide {
-			animation-name: design-wipe;
+			animation-name: slideshow-wipe;
 		}
 
 		&__slide + &__slide &__layer {
-			animation-name: design-wipe-layer;
+			animation-name: slideshow-wipe-layer;
 		}
 
 		&__text {
-			animation-name: design-text;
+			animation-name: slideshow-text;
 
 			&--first {
-				animation-name: design-text-out;
+				animation-name: slideshow-text-out;
 			}
 
 			&--last {
-				animation-name: design-text-in;
+				animation-name: slideshow-text-in;
 			}
 
 			&--first#{&}--last {
@@ -517,13 +550,13 @@ Desktop sizes from the Figma 1665 frame, in vw.
 		}
 
 		&__bar-fill {
-			animation-name: design-fill;
+			animation-name: slideshow-fill;
 		}
 
 		// Each number is shown only during its own range; the first and last hold beyond theirs.
 		&__count-number {
 			opacity: 0;
-			animation-name: design-count;
+			animation-name: slideshow-count;
 			animation-fill-mode: none;
 
 			&--first {
@@ -545,9 +578,9 @@ Desktop sizes from the Figma 1665 frame, in vw.
 			&__sticky {
 				transform-origin: 50% 0;
 				animation:
-					design-enter linear both,
-					design-leave linear forwards;
-				animation-timeline: --design, --design;
+					slideshow-enter linear both,
+					slideshow-leave linear forwards;
+				animation-timeline: --slideshow, --slideshow;
 				animation-range:
 					entry 0% entry var(--enter-end),
 					exit var(--leave-start) exit 100%;
@@ -556,7 +589,7 @@ Desktop sizes from the Figma 1665 frame, in vw.
 
 		@media (prefers-reduced-motion: reduce) {
 			&__slide + &__slide {
-				animation-name: design-fade-in;
+				animation-name: slideshow-fade-in;
 			}
 
 			&__slide + &__slide &__layer {
@@ -569,14 +602,26 @@ Desktop sizes from the Figma 1665 frame, in vw.
 		}
 	}
 
-	/* Mobile: image above text, clear of the bottom nav. */
+	// A single feature flows with the page, without pinning or extra scroll distance.
+	&--single {
+		height: auto;
+
+		.slideshow__sticky {
+			position: relative;
+			top: auto;
+			animation: none;
+		}
+	}
+
+	/* Mobile: pin below the top navigation, with image above text. */
 	@media (max-width: $break-s) {
 		--gap: 10px;
+		--sticky-top: calc(var(--edge) + 50px + env(safe-area-inset-top));
 
 		&__sticky {
 			grid-template-columns: 1fr;
 			grid-template-rows: minmax(0, 1fr) auto;
-			padding-bottom: calc(var(--gap) * 2 + 50px + env(safe-area-inset-bottom));
+			padding-bottom: calc(var(--gap) + env(safe-area-inset-bottom));
 		}
 
 		&__media {
@@ -609,7 +654,7 @@ Desktop sizes from the Figma 1665 frame, in vw.
 	}
 }
 
-@keyframes design-wipe {
+@keyframes slideshow-wipe {
 	from {
 		transform: translate3d(0, 100%, 0);
 	}
@@ -619,7 +664,7 @@ Desktop sizes from the Figma 1665 frame, in vw.
 	}
 }
 
-@keyframes design-wipe-layer {
+@keyframes slideshow-wipe-layer {
 	from {
 		transform: translate3d(0, -100%, 0);
 	}
@@ -629,7 +674,7 @@ Desktop sizes from the Figma 1665 frame, in vw.
 	}
 }
 
-@keyframes design-enter {
+@keyframes slideshow-enter {
 	from {
 		opacity: 0;
 		transform: scale(var(--enter-scale));
@@ -641,7 +686,7 @@ Desktop sizes from the Figma 1665 frame, in vw.
 	}
 }
 
-@keyframes design-leave {
+@keyframes slideshow-leave {
 	from {
 		transform-origin: 50% 100%;
 		transform: none;
@@ -655,7 +700,7 @@ Desktop sizes from the Figma 1665 frame, in vw.
 	}
 }
 
-@keyframes design-fill {
+@keyframes slideshow-fill {
 	from {
 		transform: scaleX(0);
 	}
@@ -665,14 +710,14 @@ Desktop sizes from the Figma 1665 frame, in vw.
 	}
 }
 
-@keyframes design-count {
+@keyframes slideshow-count {
 	from,
 	to {
 		opacity: 1;
 	}
 }
 
-@keyframes design-fade-in {
+@keyframes slideshow-fade-in {
 	from {
 		opacity: 0;
 	}
@@ -683,7 +728,7 @@ Desktop sizes from the Figma 1665 frame, in vw.
 }
 
 // Text drifts up through its range: below while fading in, above while fading out.
-@keyframes design-text {
+@keyframes slideshow-text {
 	0% {
 		opacity: 0;
 		transform: translate3d(0, calc(var(--text-fade) * var(--text-drift)), 0);
@@ -700,7 +745,7 @@ Desktop sizes from the Figma 1665 frame, in vw.
 	}
 }
 
-@keyframes design-text-in {
+@keyframes slideshow-text-in {
 	from {
 		opacity: 0;
 		transform: translate3d(0, calc(var(--text-fade) * var(--text-drift)), 0);
@@ -712,7 +757,7 @@ Desktop sizes from the Figma 1665 frame, in vw.
 	}
 }
 
-@keyframes design-text-out {
+@keyframes slideshow-text-out {
 	from {
 		opacity: 1;
 		transform: translate3d(0, 0, 0);

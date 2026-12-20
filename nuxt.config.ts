@@ -44,7 +44,7 @@ export default defineNuxtConfig({
 				content: '#7c7c7c'
 			}, {
 				name: 'color-scheme',
-				content: 'dark'
+				content: 'light dark'
 			}, {
 				name: 'apple-mobile-web-app-title',
 				content: 'Glid'
@@ -116,6 +116,11 @@ export default defineNuxtConfig({
 				href: '/site.webmanifest'
 			}],
 			script: [
+				{
+					key: 'site-appearance-init',
+					tagPriority: 'critical',
+					innerHTML: "try{var mode=localStorage.getItem('glid-site-appearance');document.documentElement.dataset.appearance=['light','dark'].includes(mode)?mode:'auto'}catch(e){}"
+				},
 				...(enableGtag ? [{
 					key: 'google-tag-init',
 					tagPriority: 10,
@@ -135,6 +140,7 @@ export default defineNuxtConfig({
 		}
 	},
 	routeRules: {
+		'/faqs': { redirect: { to: '/support', statusCode: 301 } },
 		'/preview-engine': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
 		'/preview-engine/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
 		'/api/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } }

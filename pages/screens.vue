@@ -5,12 +5,12 @@ usePageSeo('/screens')
 
 const { $scrollToSection } = useNuxtApp()
 const mode = ref('dark')
-const theme = ref('solid')
+const theme = ref('gradient')
 const variant = ref('sky')
 const selectedSection = ref('themes')
 const themes = [
-	{ id: 'solid', label: 'Solid' },
 	{ id: 'gradient', label: 'Gradient' },
+	{ id: 'solid', label: 'Solid' },
 	{ id: 'glow', label: 'Glow' },
 	{ id: 'wave', label: 'Wave' }
 ]
@@ -80,6 +80,7 @@ function goToSection(event, id) {
 							<div class="screens-page__picker monospace" role="group" aria-label="Theme">
 								<button v-for="option in themes" :key="option.id" type="button" :aria-pressed="theme === option.id" @click="theme = option.id">{{ option.label }}</button>
 							</div>
+							<div class="screens-page__picker-separator" aria-hidden="true" />
 							<div class="screens-page__picker monospace" role="group" aria-label="Colour variant">
 								<button v-for="option in variants" :key="option.id" type="button" :aria-pressed="variant === option.id" @click="variant = option.id"><span class="screens-page__dot" :style="{ backgroundColor: option[mode] }" aria-hidden="true" />{{ option.label }}</button>
 							</div>
@@ -124,10 +125,12 @@ function goToSection(event, id) {
 
 	&__sidebar-inner {
 		position: sticky;
-		top: var(--edge);
+		top: calc(max(4.08vw, 44px) + 2 * var(--edge));
 		max-height: calc(100svh - max(4.08vw, 44px) - 3 * var(--edge));
 		overflow-y: auto;
 		padding: .3em 0;
+
+		.monospace:not(select) { font-size: calc(var(--text-mono-size) * .85); }
 	}
 
 	&__navigation {
@@ -146,7 +149,7 @@ function goToSection(event, id) {
 	&__section {
 		padding-top: 2vw;
 		margin-top: 5vw;
-		border-top: 1px solid rgb(255 255 255 / 20%);
+		border-top: 1px solid rgb(var(--foreground-rgb) / 20%);
 		.text-title { margin-bottom: 1.5vw; font-size: 100%; }
 	}
 
@@ -159,9 +162,16 @@ function goToSection(event, id) {
 
 	&__pickers {
 		display: flex;
-		flex-wrap: wrap;
 		gap: 1vw 2vw;
 		margin-top: 1.5vw;
+
+		.screens-page__picker { min-width: 0; align-content: flex-start; margin-top: 0; }
+	}
+
+	&__picker-separator {
+		flex: 0 0 1px;
+		align-self: stretch;
+		background: rgb(var(--foreground-rgb) / 20%);
 	}
 
 	&__picker {
@@ -176,7 +186,7 @@ function goToSection(event, id) {
 			gap: .5em;
 			min-height: max(2.65vw, 44px);
 			padding: .7em 1em;
-			border: 1px solid rgb(255 255 255 / 20%);
+			border: 1px solid rgb(var(--foreground-rgb) / 20%);
 			border-radius: 100vmax;
 			background: var(--card);
 			color: var(--primarycolor);
@@ -186,7 +196,7 @@ function goToSection(event, id) {
 		}
 	}
 
-	&__dot { width: .8em; height: .8em; border-radius: 50%; border: 1px solid rgb(255 255 255 / 30%); }
+	&__dot { width: .8em; height: .8em; border-radius: 50%; border: 1px solid rgb(var(--foreground-rgb) / 30%); }
 
 	&__grid {
 		display: grid;
@@ -203,7 +213,7 @@ function goToSection(event, id) {
 			background: var(--card);
 			@supports (corner-shape: squircle) {
 				corner-shape: squircle;
-				// Same visual compensation as the phone mask in Design.vue.
+				// Same visual compensation as the phone mask in Slideshow.vue.
 				border-radius: calc(15.2cqw * 874 / 500);
 			}
 		}
@@ -234,7 +244,7 @@ function goToSection(event, id) {
 			height: 44px;
 			margin-top: .65em;
 			padding: 0 12px;
-			border: 1px solid rgb(255 255 255 / 20%);
+			border: 1px solid rgb(var(--foreground-rgb) / 20%);
 			border-radius: 100vmax;
 			background: var(--card);
 			color: var(--primarycolor);
@@ -249,7 +259,8 @@ function goToSection(event, id) {
 		}
 		&__section { padding-top: 24px; margin-top: 48px; .text-title { margin-bottom: 20px; } }
 		&__summary { max-width: none; }
-		&__pickers { gap: 12px; margin-top: 20px; }
+		&__pickers { flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+		&__picker-separator { display: none; }
 		&__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; margin-top: 24px; }
 	}
 }

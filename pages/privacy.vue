@@ -10,7 +10,7 @@ usePageSeo('/privacy')
 				<div class="layout__third" aria-hidden="true" />
 				<article class="layout__second">
 					<h1>Privacy Policy</h1>
-					<p class="monospace opacity__50">Last updated: 12 December 2026</p>
+					<p class="monospace opacity__50">Last updated: 19 December 2026</p>
 					<p>
 						Glid is provided by STUD LONDON LTD (“we”, “our”, or “us”). This policy covers
 						glid.cash, the Glid iOS app, currently available as a beta through TestFlight, and
@@ -22,7 +22,8 @@ usePageSeo('/privacy')
 					<p>
 						Glid is a self-custody Bitcoin wallet. In the beta it works with real bitcoin on the
 						Bitcoin network. The app has no account and no login, and we do not run a server
-						that holds your wallet, your keys or your balance. Your recovery phrase and keys are
+						that holds your wallet, your keys or your balance. We do run a Bitcoin data server
+						that the app reads from, described below. Your recovery phrase and keys are
 						created and kept on your device, in the iOS Keychain, and are never sent to us. We
 						cannot see your funds, move them, or recover them for you.
 					</p>
@@ -53,21 +54,32 @@ usePageSeo('/privacy')
 					<h2 class="monospace opacity__50">003. The Bitcoin Network and Public Servers</h2>
 					<p>
 						To show your balance and history, estimate fees and send payments, the app contacts
-						public Bitcoin servers run by other organisations: currently mempool.space and
-						Blockstream, and, if both are busy or down, mempool.emzy.de, which is run by
-						an independent operator. These servers receive your phone’s IP address and the wallet
-						addresses and transactions it asks about, and a payment you send is passed to them
-						to be broadcast. They are governed by their own privacy policies and may keep logs.
-						We do not operate them and receive none of this information.
+						Bitcoin servers. First it asks a server we run ourselves, at chain.glid.cash. If that
+						does not answer, it asks public servers run by other organisations: currently
+						mempool.space and Blockstream, and, if both are busy or down, mempool.emzy.de, which
+						is run by an independent operator. These servers receive your phone’s IP address and
+						the wallet addresses and transactions it asks about, and a payment you send is
+						passed to them to be broadcast.
 					</p>
 					<p>
-						The app also asks mempool.space (or mempool.emzy.de, if mempool.space can’t be
-						reached) for current bitcoin prices in your currency, and for what bitcoin was worth
-						when each of your recent transactions happened, which tells that service roughly when
-						those transactions took place. Bitcoin payments are also
-						public by design: anyone can see them on the blockchain, without your name. If we
-						run servers of our own in future, we will update this policy before that changes how
-						your information is handled.
+						Our own server keeps no request logs: it does not record IP addresses, addresses
+						asked about, or transactions. It does not link requests to you or to each other.
+						To stop abuse it counts requests per IP address for a minute, in memory only, and
+						discards the count; it also keeps totals of requests by response code, with no
+						addresses or IPs, to check that it is healthy. Our hosting provider supplies the
+						machine and network and has its own policies. The public servers are governed by
+						their own privacy policies and may keep logs; we do not operate them and receive
+						none of their information.
+					</p>
+					<p>
+						For the current bitcoin price in your currency, the app first asks Kraken’s public
+						price service, which receives your phone’s IP address and nothing about your wallet;
+						if Kraken does not answer, it asks our own server and then mempool.space (or
+						mempool.emzy.de). For what bitcoin was worth when each of your recent transactions
+						happened, it asks our own server and then mempool.space (or mempool.emzy.de), which
+						tells that service roughly when those transactions took place. Kraken’s privacy
+						policy applies to its service. Bitcoin payments are also
+						public by design: anyone can see them on the blockchain, without your name. We will update this policy before any change to how your information is handled.
 					</p>
 
 					<h2 class="monospace opacity__50">004. iCloud Backup</h2>
@@ -189,7 +201,7 @@ usePageSeo('/privacy')
 					<p>
 						This policy describes the current website and the Glid beta on TestFlight. We will
 						update it as Glid develops, including before introducing features that change how
-						personal information is handled, such as servers of our own or the App Store
+						personal information is handled, such as new servers or the App Store
 						release. The date above indicates the latest update.
 					</p>
 

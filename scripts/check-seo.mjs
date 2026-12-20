@@ -48,7 +48,7 @@ for (const [path, page] of Object.entries(seoPages)) {
 	assert.ok(ids.includes(webpage.isPartOf['@id']))
 	assert.ok(ids.includes(webpage.publisher['@id']))
 	assert.equal(graph.filter(node => node['@type'] === 'MobileApplication').length, path === '/' ? 1 : 0)
-	if (path === '/faqs') {
+	if (path === '/support') {
 		assert.equal(webpage['@type'], 'FAQPage')
 		const faqs = faqCategories.flatMap(category => category.items)
 		assert.equal(webpage.mainEntity.length, faqs.length)

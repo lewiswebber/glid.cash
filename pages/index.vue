@@ -22,7 +22,7 @@ onBeforeUnmount(() => {
 		<main id="top">
 			<HomeBanner3D />
 			<HomeIntro />
-			<Design :contents="design" id="design" />
+			<Slideshow id="design" :contents="design" />
 			<Waitlist :animate="false" />
 		</main>
 		<SiteFooter />

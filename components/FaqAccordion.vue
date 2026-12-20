@@ -96,6 +96,7 @@ onBeforeUnmount(() => {
 	&__list { list-style: none; padding-bottom: 3vw; }
 	&__row {
 		--anim: 0;
+		color: color-mix(in srgb, var(--primarycolor), #fff calc(var(--anim) * 100%));
 		position: relative;
 		isolation: isolate;
 		overflow: hidden;
@@ -106,10 +107,10 @@ onBeforeUnmount(() => {
 			position: absolute;
 			inset: 0;
 			height: calc(100% + 3px);
-			z-index: 2;
+			z-index: var(--accordion-layer);
 			pointer-events: none;
-			mix-blend-mode: difference;
-			background: var(--grey);
+			mix-blend-mode: var(--accordion-blend);
+			background: var(--accordion-fill);
 			transform-origin: 50% var(--accordion-origin, 100%);
 			transform: scaleY(var(--anim));
 		}
@@ -119,7 +120,7 @@ onBeforeUnmount(() => {
 			bottom: 0;
 			left: 3vw;
 			width: 94vw;
-			border-bottom: 1px solid rgb(255 255 255 / 50%);
+			border-bottom: 1px solid rgb(var(--foreground-rgb) / 50%);
 		}
 		&:last-child::after { display: none; }
 		&.is-open { --anim: 0 !important; }
@@ -142,6 +143,7 @@ onBeforeUnmount(() => {
 		}
 	}
 	&__more {
+		filter: invert(calc(var(--accordion-icon-invert) * (1 - var(--anim))));
 		position: absolute;
 		right: 3vw;
 		top: .5vw;

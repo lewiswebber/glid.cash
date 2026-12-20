@@ -12,7 +12,9 @@
 <p align="center">
   <a href="https://glid.cash">Website</a> ·
   <a href="https://glid.cash/screens">Screens</a> ·
-  <a href="https://glid.cash/faqs">FAQs</a> ·
+  <a href="https://glid.cash/features">Features</a> ·
+  <a href="https://glid.cash/security">Security</a> ·
+  <a href="https://glid.cash/support">Support</a> ·
   <a href="https://github.com/lewiswebber/glid">The app</a>
 </p>
 
@@ -24,7 +26,9 @@
 | --- | --- |
 | `/` | Landing page: banner with the 3D phone, intro, design slideshow, waitlist |
 | `/screens` | A gallery of the app's screens, in each theme and appearance. It follows the app and is updated as screens change |
-| `/faqs` | Frequently asked questions |
+| `/features` | Wallet features, grouped with app screenshots |
+| `/security` | Keys, payment approval, backup and privacy |
+| `/support` | Frequently asked questions and contact support |
 | `/privacy`, `/terms` | Legal pages |
 
 ## Stack
@@ -72,7 +76,7 @@ Google Tag Manager (`GTM-NLQTRHVK`) is included in production builds and disable
 ## SEO
 
 Page metadata and structured data are defined in `utils/seo.js` and applied with `usePageSeo`. The homepage describes the
-app, the FAQs schema uses the displayed answers, and every page references the shared website and publisher entities.
+app, the Support FAQ schema uses the displayed answers, and every page references the shared website and publisher entities.
 Discovery files are `public/robots.txt`, `public/sitemap.xml` and `public/llms.txt`; keep all three aligned with new pages and
 product changes.
 

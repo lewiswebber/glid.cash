@@ -2,29 +2,16 @@
 import { TESTFLIGHT_URL } from '~/assets/content/links'
 
 const route = useRoute()
-const router = useRouter()
-const { $lenis, $scrollToSection } = useNuxtApp()
+const { $lenis } = useNuxtApp()
 
-// Waitlist is on every page; About and Design are on the homepage. Plain clicks
-// scroll without adding a hash, with cross-page targets passed through router state.
-// Real hrefs preserve section navigation in new tabs and without JavaScript.
 const links = [
-	// About and Design are desktop only: on mobile the bar keeps just the two calls to
-	// action, the waitlist and TestFlight.
-	{ id: 'intro', label: 'About', desktopOnly: true },
-	{ id: 'design', label: 'Design', desktopOnly: true },
-	{ id: 'waitlist', label: 'Waitlist', mobileLabel: 'Join Waitlist' }
+	{ to: '/features', label: 'Features' },
+	{ to: '/security', label: 'Security' },
+	{ to: '/support', label: 'Support' }
 ]
 
 // Plain left clicks only; modified clicks (new tab, etc.) keep the default.
 const isPlainClick = event => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
-
-function goToSection(event, id) {
-	if (!isPlainClick(event)) return
-	event.preventDefault()
-	if (route.path === '/' || id === 'waitlist') $scrollToSection(id)
-	else router.push({ path: '/', state: { section: id } })
-}
 
 // On the homepage, the logo scrolls back to the top instead of reloading.
 function scrollHome(event) {
@@ -47,12 +34,13 @@ function scrollHome(event) {
 				<img src="/logo.svg" width="159" height="72" alt="Glid">
 			</NuxtLink>
 			<div class="site-header__links">
-				<a v-for="link in links" :key="link.id" :href="link.id === 'waitlist' ? '#waitlist' : `/#${link.id}`" class="hover_effect" :class="{ 'site-header__link--desktop': link.desktopOnly }" @click="goToSection($event, link.id)"><span :class="{ 'site-header__label--desktop': link.mobileLabel }">{{ link.label }}</span><span v-if="link.mobileLabel" class="site-header__label--mobile">{{ link.mobileLabel }}</span></a>
+				<NuxtLink v-for="link in links" :key="link.to" :to="link.to" class="hover_effect"><span>{{ link.label }}</span></NuxtLink>
+				<a :href="TESTFLIGHT_URL" class="site-header__testflight" target="_blank" rel="noopener">TestFlight</a>
 			</div>
 		</nav>
 		<a :href="TESTFLIGHT_URL" class="site-header__cta site-header__pill hover_effect" target="_blank" rel="noopener">
 			<span>TestFlight</span>
-			<img src="/img/arrow_ne.svg" class="site-header__cta-icon" width="24" height="24" alt="" aria-hidden="true">
+			<img src="/img/arrow_ne.svg" width="24" height="24" alt="" aria-hidden="true">
 		</a>
 	</header>
 </template>
@@ -65,10 +53,10 @@ function scrollHome(event) {
 	position: fixed;
 	z-index: 11;
 	right: var(--edge);
-	bottom: var(--edge);
+	top: var(--edge);
 	left: var(--edge);
 	display: grid;
-	grid-template-columns: 1fr auto 1fr;
+	grid-template-columns: auto 1fr;
 	align-items: center;
 	color: #fff;
 	pointer-events: none;
@@ -79,15 +67,15 @@ function scrollHome(event) {
 		height: max(4.08vw, 44px);
 		padding: 0 1.92vw;
 		border-radius: var(--radius);
-		background: rgb(255 255 255 / 20%);
+		background: var(--nav-background);
 		-webkit-backdrop-filter: blur(2.8vw);
 		backdrop-filter: blur(2.8vw);
 		pointer-events: auto;
 	}
 
 	&__nav {
-		grid-column: 2;
-		min-width: 30.27vw;
+		grid-column: 1;
+		min-width: 29.27vw;
 	}
 
 	&__logo {
@@ -110,32 +98,22 @@ function scrollHome(event) {
 		white-space: nowrap;
 	}
 
-	// A link's mobile label; the first <span> stays the desktop one (the hover scramble uses it).
-	&__label--mobile {
-		display: none;
-	}
+	/* Mobile only; desktop has the separate pill. */
+	&__testflight { display: none; }
 
 	&__cta {
-		grid-column: 3;
+		grid-column: 2;
 		justify-self: end;
-		justify-content: center;
-		min-width: 9.49vw;
-		gap: calc(0.5em + 0.96vw);
-		padding-right: 0.96vw;
+		gap: .75em;
+		white-space: nowrap;
+
+		img { width: 1.25em; height: 1.25em; }
 	}
 
-	&__cta-icon {
-		display: block;
-		flex-shrink: 0;
-		width: 1.25em;
-		height: 1.25em;
-	}
-
-	/* Mobile: one full-width bar along the bottom. */
+	/* Mobile: one full-width pill, with TestFlight as the last link. */
 	@media (max-width: $break-s) {
-		bottom: calc(var(--edge) + env(safe-area-inset-bottom));
-		grid-template-columns: 1fr auto;
-		gap: 6px;
+		top: calc(var(--edge) + env(safe-area-inset-top));
+		grid-template-columns: 1fr;
 
 		&__pill {
 			height: 50px;
@@ -146,33 +124,22 @@ function scrollHome(event) {
 		}
 
 		&__nav {
-			grid-column: 1;
 			min-width: 0;
 		}
 
+		&__cta { display: none; }
+
+		&__testflight { display: inline; }
+
 		&__logo img {
-			width: 54px;
+			width: clamp(42px, 13vw, 54px);
 		}
 
 		&__links {
-			gap: 1.4em;
+			gap: clamp(8px, 2.8vw, 18px);
 			padding-left: 10px;
-		}
-
-		&__link--desktop,
-		&__label--desktop {
-			display: none;
-		}
-
-		&__label--mobile {
-			display: inline;
-		}
-
-		&__cta {
-			grid-column: 2;
-			min-width: 0;
-			gap: calc(0.5em + 7px);
-			padding-right: 7px;
+			justify-content: flex-end;
+			font-size: clamp(9.5px, 2.95vw, 12px); // four links must fit from 320px up
 		}
 	}
 }

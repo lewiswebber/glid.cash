@@ -3,6 +3,7 @@
 @use './typography';
 @use './layout';
 @use './effects';
+@use './gradients';
 * {
 	&, &::before, &::after {
 		box-sizing: border-box;
@@ -14,6 +15,18 @@
 	--primarycolor: #fff;
 	--grey: #bababa;
 	--card: #282828;
+	--foreground-rgb: 255 255 255;
+	--nav-background: rgb(255 255 255 / 20%);
+	--screens-background: #222;
+	--icon-filter: none;
+	--accordion-fill: #bababa;
+	--accordion-blend: difference;
+	--accordion-layer: 2;
+	--accordion-icon-invert: 0;
+	--hero-top: #7c7c7c;
+	--hero-middle: #2b4e64;
+	--hero-bottom: #000;
+	color-scheme: dark;
 	// Form feedback.
 	--success: #59c573;
 	--error: #de6c2f;
@@ -24,10 +37,33 @@
 	--edge: 1.875vw;
 }
 
+@mixin light-appearance {
+	--bgcolor: #a5a5a5;
+	--primarycolor: #000;
+	--grey: #000;
+	--card: #b7b7b7;
+	--foreground-rgb: 0 0 0;
+	--nav-background: rgb(0 0 0 / 35%);
+	--screens-background: #a5a5a5;
+	--icon-filter: invert(1);
+	--accordion-fill: #000;
+	--accordion-blend: normal;
+	--accordion-layer: 0;
+	--accordion-icon-invert: 1;
+	--success: #174f25;
+	--error: #762700;
+	color-scheme: light;
+}
+
+:root[data-appearance='light'] { @include light-appearance; }
+@media (prefers-color-scheme: light) {
+	:root:not([data-appearance='dark']) { @include light-appearance; }
+}
+
 html, body {
 	margin: 0;
 	min-height: 100%;
-	background-color: #000;
+	background-color: var(--bgcolor);
 }
 
 html {
@@ -40,7 +76,7 @@ body {
 	background: var(--bgcolor);
 	transition: background-color .35s ease;
 
-	&.page-screens { --bgcolor: #222; }
+	&.page-screens { --bgcolor: var(--screens-background); }
 
 	@media (prefers-reduced-motion: reduce) {
 		transition: none;

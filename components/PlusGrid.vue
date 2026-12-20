@@ -22,6 +22,7 @@
 	opacity: 0.6;
 
 	&__cell {
+		filter: var(--icon-filter);
 		display: block;
 		width: var(--mark-size);
 		height: var(--mark-size);

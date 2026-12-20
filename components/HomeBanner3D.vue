@@ -17,7 +17,7 @@ const phoneSettings = reactive({
 	// Final size multiplier (1 = original size), applied AFTER automatic fitting.
 	scale: 0.9,
 	// Offset as a percentage of the canvas: positive X = right, positive Y = down.
-	position: { x: 0, y: 5 },
+	position: { x: 0, y: 10 },
 	camera: {
 		fieldOfView: 28, // Degrees; wider values give stronger perspective.
 		distance: 10, // Model is normalized to 2.5 units tall; keep camera outside it.
@@ -470,7 +470,7 @@ onMounted(async () => {
 	height: 100vh;
 	height: 100svh;
 	overflow: hidden;
-	background: linear-gradient(180deg, #7c7c7c 0%, #2b4e64 50%, #000 100%);
+	background: linear-gradient(180deg, var(--hero-top) 0%, var(--hero-middle) 50%, var(--hero-bottom) 100%);
 
 	&__content {
 		position: absolute;
@@ -478,7 +478,7 @@ onMounted(async () => {
 	}
 
 	@media (max-width: $break-s) {
-		background: linear-gradient(170deg, #7c7c7c 0%, #2b4e64 50%, #000 110%);
+		background: linear-gradient(170deg, var(--hero-top) 0%, var(--hero-middle) 50%, var(--hero-bottom) 110%);
 	}
 
 	&__phone {
@@ -567,21 +567,21 @@ onMounted(async () => {
 	*/
 	@media (max-width: $break-s) {
 		&__phone {
-			top: -35svh;
+			top: calc(-35svh + 50px);
 			left: 50%;
 			width: 390px;
 			margin-left: -220px;
 			transform: none;
 		}
 
-		/* Mobile keeps the bottom-centred tagline above the nav. */
+		/* The top navigation leaves room for a lower headline. */
 		&__badge {
 			margin-bottom: 16px;
 		}
 
 		&__tagline {
 			align-items: flex-end;
-			padding: 0 0 calc(150px + env(safe-area-inset-bottom));
+			padding: 0 0 calc(50px + env(safe-area-inset-bottom));
 
 			h1 {
 				width: 340px;

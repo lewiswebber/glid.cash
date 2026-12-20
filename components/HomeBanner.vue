@@ -27,7 +27,7 @@
 	height: 100vh;
 	height: 100svh;
 	overflow: hidden;
-	background: linear-gradient(180deg, #7c7c7c 0%, #2b4e64 50%, #000 100%);
+	background: linear-gradient(180deg, var(--hero-top) 0%, var(--hero-middle) 50%, var(--hero-bottom) 100%);
 
 	&__content {
 		position: absolute;
@@ -35,7 +35,7 @@
 	}
 
 	@media (max-width: $break-s) {
-		background: linear-gradient(170deg, #7c7c7c 0%, #2b4e64 50%, #000 110%);
+		background: linear-gradient(170deg, var(--hero-top) 0%, var(--hero-middle) 50%, var(--hero-bottom) 110%);
 	}
 
 	&__phone {

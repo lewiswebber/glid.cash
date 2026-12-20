@@ -11,7 +11,7 @@ export const faqCategories = [
 	{
 		category: 'The TestFlight Beta',
 		items: [
-			{ question: 'How can I try Glid?', answer: 'Use the TestFlight link in the navigation to join the Glid beta. It needs the free TestFlight app from Apple.' },
+			{ question: 'How can I try Glid?', answer: 'Use the TestFlight link below to join the Glid beta. It needs the free TestFlight app from Apple.' },
 			{ question: 'Is the beta a real wallet?', answer: 'Yes. It uses the real Bitcoin network, so the bitcoin in it is real and a payment can’t be undone. This is a beta: it may have bugs, so only put in an amount you can afford to lose, and start with a small one.' },
 			{ question: 'Can I send and receive bitcoin?', answer: 'Yes. Receive shows your address and a QR code. To send, paste an address or scan a QR code, choose an amount in bitcoin or your own currency, check the review and slide to send. You can save the people you pay as contacts, so you can pick a name instead of pasting an address. You approve every payment with Face ID, Touch ID or your PIN.' },
 			{ question: 'Can I save contacts?', answer: 'Yes. A contact is a name saved against a Bitcoin address. Add one in Settings, or tick “Save to contacts” when you send to a new address. Your history then shows the name instead of the address. Contacts hold no keys, and if you use the iCloud backup they are kept in it, encrypted with the same password.' },
@@ -29,7 +29,7 @@ export const faqCategories = [
 			{ question: 'How does the iCloud backup work?', answer: 'If you choose it, Glid makes one backup of all your wallets and your contacts. It is encrypted on your phone with a password only you know, then kept in your own iCloud. Neither we nor Apple can read it, not even the wallet names. The backup then keeps itself up to date, and you can restore it on another iPhone with the password.' },
 			{ question: 'What if I forget my backup password or lose my recovery phrase?', answer: 'They can’t be recovered, by us or by anyone. Write your recovery phrase on paper and keep it somewhere safe and offline. Anyone who has it can take your bitcoin, so never share it or photograph it.' },
 			{ question: 'What if I lose my phone?', answer: 'Your bitcoin isn’t on the phone, it’s on the Bitcoin network. Install Glid on a new iPhone and import your wallet with your recovery phrase or your iCloud backup. Without one of them, the money can’t be reached.' },
-			{ question: 'Who can see what I do?', answer: 'To show your balance and send payments, Glid asks public Bitcoin servers (currently mempool.space and Blockstream, with mempool.emzy.de, run by an independent operator, if both fail) about your wallet’s addresses. They can see your phone’s IP address and the addresses it asks about. We run no servers of our own for this yet and receive none of it. The Privacy Policy has the details.' }
+			{ question: 'Who can see what I do?', answer: 'To show your balance and send payments, Glid uses Bitcoin data servers, including public fallbacks (currently mempool.space and Blockstream, with mempool.emzy.de, run by an independent operator, if both fail) about your wallet’s addresses. They can see your phone’s IP address and the addresses it asks about. Glid first asks our own server, chain.glid.cash, which keeps no request logs, then uses these public servers if needed. For the current bitcoin price it asks Kraken’s public price service first, which sees your phone’s IP address and nothing about your wallet. The Privacy Policy has the details.' }
 		]
 	},
 	{
@@ -56,3 +56,13 @@ export const faqCategories = [
 		]
 	}
 ]
+
+// Additional support topics from the website copy, alongside the existing beta FAQs.
+faqCategories[0].items.push(
+	{ question: 'Do I need an account?', answer: 'No. There is no sign-up and no email address. Open the app and create a wallet.' },
+	{ question: 'Which currencies can I use?', answer: 'US dollars, euros, pounds, Canadian dollars, Swiss francs, Australian dollars and yen, as well as bitcoin.' }
+)
+faqCategories[2].items.push(
+	{ question: 'Where do I find my recovery phrase?', answer: 'Open the wallets list, tap the wallet and choose Show recovery phrase. Keep it private and offline. Neither Glid support nor anyone working with us will ever ask you to send it.' },
+	{ question: 'Can I make a new backup if I forget the password?', answer: 'If you can still open your wallets on your phone, you can create a new backup. The forgotten password cannot be recovered. Your recovery phrase is a separate way to restore a wallet.' }
+)

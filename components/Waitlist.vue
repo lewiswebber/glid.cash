@@ -109,7 +109,7 @@ async function subscribe() {
 		align-items: center;
 		gap: 1em;
 		margin-top: 1em;
-		border-bottom: 1px solid rgb(255 255 255 / 30%);
+		border-bottom: 1px solid rgb(var(--foreground-rgb) / 30%);
 		transition: border-color .2s;
 
 		&:focus-within {
@@ -129,7 +129,7 @@ async function subscribe() {
 		outline: none;
 
 		&::placeholder {
-			color: rgb(255 255 255 / 40%);
+			color: rgb(var(--foreground-rgb) / 40%);
 		}
 	}
 
