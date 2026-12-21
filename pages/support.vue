@@ -15,9 +15,8 @@ onBeforeUnmount(() => cleanup?.())
 		<SiteHeader />
 		<main id="top">
 			<div class="support-page__intro layout">
-				<p class="layout__third monospace opacity__50">Support</p>
+				<h1 class="layout__third monospace opacity__50">Support</h1>
 				<div ref="intro" class="layout__second">
-					<!-- <h1>How can we help?</h1> -->
 					<p class="text-large">Answers about getting started, payments, backup and the Glid beta. If your question isn’t here, write to us.</p>
 					<p><a href="mailto:hello@stud.house" class="support-page__contact text-large hover_effect"><span>Contact support</span><span class="support-page__arrow" aria-hidden="true" /></a></p>
 					<!-- <p class="monospace">Please never send your recovery phrase, PIN or backup password.</p> -->
@@ -40,8 +39,7 @@ onBeforeUnmount(() => cleanup?.())
 		color: var(--grey);
 		
 		line-height: 1.5;
-		h1 { color: var(--primarycolor); margin-bottom: 32px; }
-		p { max-width: 44.75vw; margin-bottom: 24px; }
+		h1, p { max-width: 44.75vw; margin-bottom: 24px; }
 	}
 	&__contact {
 		display: inline-flex;
@@ -64,7 +62,7 @@ onBeforeUnmount(() => cleanup?.())
 
 		&__intro {
 			padding: 10px 20px 5svh;
-			p { max-width: 100%; }
+			h1, p { max-width: 100%; }
 			> .layout__third { margin-bottom: 0; }
 		}
 	}

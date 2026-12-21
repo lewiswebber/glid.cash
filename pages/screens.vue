@@ -52,6 +52,7 @@ function goToSection(event, id) {
 	<div class="screens-page">
 		<SiteHeader />
 		<main id="top">
+			<h1 class="screens-page__title">Glid app screens</h1>
 			<div class="screens-page__gallery">
 				<aside class="screens-page__sidebar">
 					<div class="screens-page__sidebar-inner" data-lenis-prevent>
@@ -74,7 +75,7 @@ function goToSection(event, id) {
 				</aside>
 				<div class="screens-page__content">
 					<section id="themes" class="screens-page__section" aria-labelledby="screens-themes-title">
-						<h1 id="screens-themes-title" class="text-title">Themes</h1>
+						<h2 id="screens-themes-title" class="text-title">Themes</h2>
 						<p class="screens-page__summary">Four themes with five colour variants each. Explore wallet home, transactions, sending and receiving in your chosen appearance. Glow and Wave animate in the app; these screenshots capture a still moment.</p>
 						<div class="screens-page__pickers">
 							<div class="screens-page__picker monospace" role="group" aria-label="Theme">
@@ -115,6 +116,19 @@ function goToSection(event, id) {
 
 .screens-page {
 	color: var(--primarycolor);
+
+	// Keep the page heading available to assistive technology without changing the gallery layout.
+	&__title {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
 
 	&__gallery {
 		display: grid;

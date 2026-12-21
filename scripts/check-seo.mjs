@@ -37,7 +37,17 @@ for (const [path, page] of Object.entries(seoPages)) {
 	assert.equal(oneMeta('twitter:card'), 'summary_large_image')
 	const canonicals = tags(html, 'link').filter(tag => tag.rel === 'canonical')
 	assert.deepEqual(canonicals.map(tag => tag.href), [`${siteUrl}${path}`])
-	assert.equal((html.match(/<h1\b/g) || []).length, 1)
+	const headingHtml = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
+	const headings = [...headingHtml.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g)]
+	assert.equal(headings.filter(([, level]) => level === '1').length, 1, `${path}: exactly one H1`)
+	assert.equal(headings[0]?.[1], '1', `${path}: first heading is H1`)
+	let previousLevel = 0
+	for (const [, level, content] of headings) {
+		const label = decode(content.replace(/<[^>]*>/g, '')).trim()
+		assert.ok(label, `${path}: headings must have text`)
+		assert.ok(Number(level) <= previousLevel + 1, `${path}: heading level skipped before "${label}"`)
+		previousLevel = Number(level)
+	}
 	const graph = schemas(html)
 	assert.equal(graph.filter(node => node['@type'] === 'Organization').length, 1)
 	assert.equal(graph.filter(node => node['@type'] === 'WebSite').length, 1)

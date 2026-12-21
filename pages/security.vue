@@ -9,7 +9,7 @@ usePageSeo('/security')
 		<SiteHeader />
 		<main id="top">
 			<div class="security-page__intro layout">
-				<p class="layout__third monospace opacity__50">Security</p>
+				<h1 class="layout__third monospace opacity__50">Security</h1>
 				<div class="layout__second">
 					<p class="text-large">Only you control your bitcoin. Here’s how Glid protects your keys, your payments and your backup, in plain words first.</p>
 				</div>

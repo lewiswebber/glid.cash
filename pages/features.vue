@@ -19,22 +19,22 @@ const groups = featureGroups.map(({ id, subtitle, title, intro, contents }) => (
 		<main id="top">
 			<div v-for="(group, index) in groups" :id="group.id" :key="group.id" class="features-page__group">
 				<div class="features-page__title layout">
-					<p class="layout__third monospace opacity__50">{{ group.subtitle }}</p>
+					<component :is="index === 0 ? 'h1' : 'p'" class="layout__third monospace opacity__50">{{ group.subtitle }}</component>
 					<div class="layout__second">
-						<component :is="index === 0 ? 'h1' : 'h2'" :id="`${group.id}-title`" class="text-lead">{{ group.title }}</component>
+						<h2 :id="`${group.id}-title`" class="text-lead">{{ group.title }}</h2>
 						<p class="features-page__description">{{ group.intro }}</p>
 					</div>
 				</div>
 				<Slideshow :id="`${group.id}-slides`" :labelledby="`${group.id}-title`" :contents="group.slideshow" />
 			</div>
-			<div class="layout">
+			<!-- <div class="layout">
 				<div class="layout__third" aria-hidden="true" />
 				<section class="features-page__closing layout__second" aria-labelledby="features-security">
 					<h2 id="features-security" class="text-large">Beautiful on the outside.<br>Careful on the inside.</h2>
 					<p>Your wallets stay under your control. Take a closer look at how Glid protects your keys and backup.</p>
 					<NuxtLink to="/security" class="monospace">How Glid protects you →</NuxtLink>
 				</section>
-			</div>
+			</div> -->
 			<Waitlist />
 		</main>
 		<SiteFooter />
