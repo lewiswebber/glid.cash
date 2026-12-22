@@ -2,7 +2,12 @@
 import { TESTFLIGHT_URL } from '~/assets/content/links'
 
 const route = useRoute()
-const { $lenis } = useNuxtApp()
+const { $lenis, $initHomeAnimations } = useNuxtApp()
+const header = ref(null)
+let cleanupAnimations
+
+onMounted(() => { cleanupAnimations = $initHomeAnimations?.(header.value) })
+onBeforeUnmount(() => cleanupAnimations?.())
 
 const links = [
 	{ to: '/features', label: 'Features' },
@@ -28,7 +33,7 @@ function scrollHome(event) {
 </script>
 
 <template>
-	<header class="site-header monospace">
+	<header ref="header" class="site-header monospace" data-animation-scope>
 		<nav class="site-header__nav site-header__pill" aria-label="Main navigation">
 			<NuxtLink to="/" class="site-header__logo" aria-label="Glid homepage" @click="scrollHome">
 				<img src="/logo.svg" width="159" height="72" alt="Glid">

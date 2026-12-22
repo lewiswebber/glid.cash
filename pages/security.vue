@@ -40,7 +40,7 @@ usePageSeo('/security')
 				<div class="security-page__content layout__second">
 					<p>Your PIN, with optional Face ID or Touch ID, opens Glid and approves payments. Your iPhone checks your face or fingerprint; Glid receives only the result. Choose how soon the app locks after you leave it, from immediately to 30 minutes.</p>
 					<p>When Glid goes to the background, or is locked, it hides your wallets and balances, so they are not shown in the app switcher. Before signing a payment, it checks the destination and amount against the review you confirmed.</p>
-					<p>Network fees are capped at around one US dollar, and a payment whose fee would exceed the amount it sends is declined. A lower fee can mean a longer wait for confirmation.</p>
+					<p>Network fees are capped at 1% of the amount you send, between one and five US dollars, and a payment whose fee would exceed the amount it sends is declined. A lower fee can mean a longer wait for confirmation, and the review marks a payment that will be slow.</p>
 					<p class="security-page__detail"><strong>The detail.</strong> The PIN itself is not stored. A salted PBKDF2 hash is kept in the Keychain. Repeated wrong attempts introduce an increasing wait, which survives quitting and relaunching the app.</p>
 				</div>
 			</section>

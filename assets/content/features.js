@@ -64,7 +64,7 @@ export const featureGroups = [
       {
         "title": "A fee you can see, and a limit on it.",
         "paragraphs": [
-          "The network fee goes to the Bitcoin network, not to Glid. See it before you send: Glid compares fee estimates and caps the fee at around one US dollar.",
+          "The network fee goes to the Bitcoin network, not to Glid. See it before you send: Glid compares fee estimates, caps the fee at 1% of the amount (between one and five US dollars) and tells you when a payment will be slow.",
           "A lower fee can mean a longer wait for confirmation. If the fee is a large share of the payment, the review flags it before you commit."
         ],
         "image": "/img/screens/home-03-transaction-details-sent-dark.jpg",

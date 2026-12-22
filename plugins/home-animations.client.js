@@ -106,6 +106,9 @@ export default defineNuxtPlugin(() => {
 					})
 					const hoverCleanup = []
 					if (!mobile) root.querySelectorAll('.hover_effect').forEach(el => {
+						// Components with their own animation lifecycle must not be initialized by a parent too.
+						const owner = el.closest('[data-animation-scope]')
+						if (owner && owner !== root) return
 						const animator = new TextAnimator(el)
 						const enter = () => animator.animate()
 						const leave = () => animator.reset()
