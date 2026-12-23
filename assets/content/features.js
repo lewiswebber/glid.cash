@@ -6,6 +6,15 @@ export const featureGroups = [
     "intro": "Keep your bitcoin in one place, or give each part of it a wallet of its own. Every one can look and feel different.",
     "contents": [
       {
+        "title": "A home screen that stays quiet.",
+        "paragraphs": [
+          "Open Glid and you see your balance, your latest payments and the actions you came for. Nothing flashes. Nothing is competing for your attention. Pull down to refresh, and a soft glow and ripple tell you it is listening."
+        ],
+        "image": "/img/screens/home-01-wallet-home-dark.jpg",
+        "alt": "The wallet: balance, Send and Receive, and the latest transactions.",
+        "theme": "sunset"
+      },
+      {
         "title": "One wallet, or many.",
         "paragraphs": [
           "Create a wallet with a name and a PIN. Add another for savings, spending, a gift or a project. Each has its own balance and history.",
@@ -24,16 +33,8 @@ export const featureGroups = [
         "image": "/img/screens/theme-wave-forest-home-dark.jpg",
         "alt": "Hold the home screen: the theme switcher, with four themes.",
         "theme": "forest"
-      },
-      {
-        "title": "A home screen that stays quiet.",
-        "paragraphs": [
-          "Open Glid and you see your balance, your latest payments and the actions you came for. Nothing flashes. Nothing is competing for your attention. Pull down to refresh, and a soft glow and ripple tell you it is listening."
-        ],
-        "image": "/img/screens/home-01-wallet-home-dark.jpg",
-        "alt": "The wallet: balance, Send and Receive, and the latest transactions.",
-        "theme": "sunset"
       }
+      
     ]
   },
   {
@@ -42,15 +43,6 @@ export const featureGroups = [
     "title": "Sending and receiving",
     "intro": "Clear amounts, a fee you can see, and a final check before anything leaves your wallet.",
     "contents": [
-      {
-        "title": "Your currency first.",
-        "paragraphs": [
-          "See amounts in dollars, euros, pounds, Canadian dollars, Swiss francs, Australian dollars or yen, with bitcoin a tap away. When you enter an amount, its equivalent in the other unit appears beneath it."
-        ],
-        "image": "/img/screens/manager-03-display-currency-dark.jpg",
-        "alt": "An amount.",
-        "theme": "forest"
-      },
       {
         "title": "Send in a few steps.",
         "paragraphs": [
@@ -61,6 +53,25 @@ export const featureGroups = [
         "alt": "The review shows the contact's name, with the address under it.",
         "theme": "sky"
       },
+      {
+        "title": "Getting paid.",
+        "paragraphs": [
+          "Receive shows your address and a QR code, ready to scan or copy. When a payment is on its way, it appears in your history straight away, marked pending, and settles once it is confirmed. Your address updates after it has been used, and older addresses keep working, so nobody is ever stranded."
+        ],
+        "image": "/img/screens/receive-01-receive-dark.jpg",
+        "alt": "Share or copy the address.",
+        "theme": "sunset"
+      },
+      {
+        "title": "Your currency first.",
+        "paragraphs": [
+          "See amounts in dollars, euros, pounds, Canadian dollars, Swiss francs, Australian dollars or yen, with bitcoin a tap away. When you enter an amount, its equivalent in the other unit appears beneath it."
+        ],
+        "image": "/img/screens/manager-03-display-currency-dark.jpg",
+        "alt": "An amount.",
+        "theme": "forest"
+      },
+      
       {
         "title": "A fee you can see, and a limit on it.",
         "paragraphs": [
@@ -79,16 +90,8 @@ export const featureGroups = [
         "image": "/img/screens/contacts-03-own-wallet-page-dark.jpg",
         "alt": "One of the person's own wallets.",
         "theme": "sand"
-      },
-      {
-        "title": "Getting paid.",
-        "paragraphs": [
-          "Receive shows your address and a QR code, ready to scan or copy. When a payment is on its way, it appears in your history straight away, marked pending, and settles once it is confirmed. Your address updates after it has been used, and older addresses keep working, so nobody is ever stranded."
-        ],
-        "image": "/img/screens/receive-01-receive-dark.jpg",
-        "alt": "Share or copy the address.",
-        "theme": "sunset"
       }
+      
     ]
   },
   {

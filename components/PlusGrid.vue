@@ -12,6 +12,7 @@
 	--mark-size: 1.9vw;
 	@media (max-width: $break-s) {
 		--mark-size: 3vh;
+		display: none;
 	}
 
 	position: fixed;
@@ -19,10 +20,11 @@
 	z-index: 100;
 	pointer-events: none;
 	user-select: none;
-	opacity: 0.6;
+	opacity: 0.8;
+	mix-blend-mode: difference;
 
 	&__cell {
-		filter: var(--icon-filter);
+		// filter: var(--icon-filter);
 		display: block;
 		width: var(--mark-size);
 		height: var(--mark-size);

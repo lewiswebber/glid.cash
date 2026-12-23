@@ -225,6 +225,7 @@ function goToSection(event, id) {
 			// 2.6vw in the four-column grid, proportional to each screenshot at other sizes.
 			border-radius: 15.2cqw;
 			background: var(--card);
+			filter: saturate(1.2);
 			@supports (corner-shape: squircle) {
 				corner-shape: squircle;
 				// Same visual compensation as the phone mask in Slideshow.vue.

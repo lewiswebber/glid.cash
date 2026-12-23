@@ -386,6 +386,7 @@ Desktop sizes from the Figma 1665 frame, in vw.
 		&:is(video) {
 			display: block;
 			object-fit: cover;
+			filter: brightness(1.2) saturate(1.1);
 		}
 
 		img {
@@ -393,6 +394,7 @@ Desktop sizes from the Figma 1665 frame, in vw.
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
+			filter: saturate(1.1);
 		}
 	}
 
