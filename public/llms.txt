@@ -1,6 +1,6 @@
 # Glid
 
-> Glid is an open-code, self-custody Bitcoin wallet for iPhone, made by STUD LONDON LTD. It is in beta on TestFlight and works with real bitcoin on the Bitcoin network. It is not on the App Store yet.
+> Glid is a Bitcoin wallet for iPhone, without the noise: calm, open-code and self-custody, with no sign-up, ads or tracking. Made by STUD LONDON LTD. It is in beta on TestFlight and works with real bitcoin on the Bitcoin network. It is not on the App Store yet.
 
 ## Current product
 

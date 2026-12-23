@@ -6,8 +6,8 @@ export const appId = `${siteUrl}/#app`
 // Shared by metadata and page schemas. Keep descriptions factual about the current build (a TestFlight beta of a real wallet).
 export const seoPages = {
 	'/': {
-		title: 'Glid — Self-custody Bitcoin Wallet for iPhone',
-		description: 'Glid is an open-code, self-custody Bitcoin wallet for iPhone. Try the beta on TestFlight with real bitcoin, or join the waitlist for the App Store.'
+		title: 'Glid — Bitcoin Wallet for iPhone, Without the Noise',
+		description: 'Bitcoin wallet for iPhone, without the noise. Calm, open-code and self-custody, with no sign-up, ads or tracking. Try the beta on TestFlight or join the waitlist.'
 	},
 	'/screens': {
 		title: 'Glid Screens — iPhone Wallet Design & Flows',
@@ -84,7 +84,7 @@ export function pageSchema(path, categories = []) {
 			'@id': appId,
 			name: 'Glid',
 			url,
-			description: 'An open-code, self-custody Bitcoin wallet for iPhone. It is in beta on TestFlight and works with real bitcoin; only use an amount you can afford to lose.',
+			description: 'A calm, open-code, self-custody Bitcoin wallet for iPhone, without the noise. It is in beta on TestFlight and works with real bitcoin; only use an amount you can afford to lose.',
 			operatingSystem: 'iOS',
 			applicationCategory: 'FinanceApplication',
 			image: `${siteUrl}/icon-512.png`,

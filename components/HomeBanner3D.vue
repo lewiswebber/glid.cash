@@ -451,7 +451,7 @@ onMounted(async () => {
 			<div class="hero__tagline">
 				<!-- The badge follows the h1 so it stays out of the heading; CSS places it above. -->
 				<div class="hero__headline" effect__fadeOut2>
-					<h1 class="text-title">Bitcoin wallet that feels like <em>yours.</em></h1>
+					<h1 class="text-title">Bitcoin wallet without the <em>noise.</em></h1>
 					<p class="hero__badge monospace opacity__50">Now in beta</p>
 				</div>
 			</div>
