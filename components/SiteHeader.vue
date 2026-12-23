@@ -43,10 +43,13 @@ function scrollHome(event) {
 				<a :href="TESTFLIGHT_URL" class="site-header__testflight" target="_blank" rel="noopener">TestFlight</a>
 			</div>
 		</nav>
-		<a :href="TESTFLIGHT_URL" class="site-header__cta site-header__pill hover_effect" target="_blank" rel="noopener">
-			<span>TestFlight</span>
-			<img src="/img/arrow_ne.svg" width="24" height="24" alt="" aria-hidden="true">
-		</a>
+		<div class="site-header__actions">
+			<CookieNotice />
+			<a :href="TESTFLIGHT_URL" class="site-header__cta site-header__pill hover_effect" target="_blank" rel="noopener">
+				<span>TestFlight</span>
+				<img src="/img/arrow_ne.svg" width="24" height="24" alt="" aria-hidden="true">
+			</a>
+		</div>
 	</header>
 </template>
 
@@ -55,6 +58,7 @@ function scrollHome(event) {
 
 /* Desktop sizes from the Figma 1665 frame, in vw. */
 .site-header {
+	--header-pill-height: max(4.08vw, 44px);
 	position: fixed;
 	z-index: 11;
 	right: var(--edge);
@@ -69,7 +73,7 @@ function scrollHome(event) {
 	&__pill {
 		display: flex;
 		align-items: center;
-		height: max(4.08vw, 44px);
+		height: var(--header-pill-height);
 		padding: 0 1.92vw;
 		border-radius: var(--radius);
 		background: var(--nav-background);
@@ -106,9 +110,15 @@ function scrollHome(event) {
 	/* Mobile only; desktop has the separate pill. */
 	&__testflight { display: none; }
 
-	&__cta {
+	&__actions {
 		grid-column: 2;
 		justify-self: end;
+		display: flex;
+		align-items: center;
+		gap: calc(var(--edge) / 2);
+	}
+
+	&__cta {
 		gap: .75em;
 		white-space: nowrap;
 
@@ -117,11 +127,12 @@ function scrollHome(event) {
 
 	/* Mobile: one full-width pill, with TestFlight as the last link. */
 	@media (max-width: $break-s) {
+		--header-pill-height: 50px;
 		top: calc(var(--edge) + env(safe-area-inset-top));
 		grid-template-columns: 1fr;
 
 		&__pill {
-			height: 50px;
+			height: var(--header-pill-height);
 			padding: 0 14px;
 			border-radius: 10px;
 			-webkit-backdrop-filter: blur(24px);
@@ -130,6 +141,11 @@ function scrollHome(event) {
 
 		&__nav {
 			min-width: 0;
+		}
+
+		&__actions {
+			grid-column: 1;
+			width: 100%;
 		}
 
 		&__cta { display: none; }

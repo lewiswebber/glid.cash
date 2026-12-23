@@ -581,7 +581,7 @@ onMounted(async () => {
 
 		&__tagline {
 			align-items: flex-end;
-			padding: 0 0 calc(50px + env(safe-area-inset-bottom));
+			padding: 0 0 calc(90px + env(safe-area-inset-bottom));
 
 			h1 {
 				width: 340px;

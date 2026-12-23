@@ -9,9 +9,7 @@
 @use '~/assets/scss/variables' as *;
 // Two fixed marks, vertically centred on the left and right edges.
 .plus-grid {
-	--mark-size: 1.9vw;
 	@media (max-width: $break-s) {
-		--mark-size: 3vh;
 		display: none;
 	}
 
@@ -26,8 +24,8 @@
 	&__cell {
 		// filter: var(--icon-filter);
 		display: block;
-		width: var(--mark-size);
-		height: var(--mark-size);
+		width: var(--plus-mark-size);
+		height: var(--plus-mark-size);
 		position: absolute;
 		top: 50%;
 		transform: translateY(-50%);

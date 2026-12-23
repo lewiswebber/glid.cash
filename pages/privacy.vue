@@ -10,7 +10,7 @@ usePageSeo('/privacy')
 				<div class="layout__third" aria-hidden="true" />
 				<article class="layout__second">
 					<h1>Privacy Policy</h1>
-					<p class="monospace opacity__50">Last updated: 19 December 2026</p>
+					<p class="monospace opacity__50">Last updated: 23 December 2026</p>
 					<p>
 						Glid is provided by STUD LONDON LTD (“we”, “our”, or “us”). This policy covers
 						glid.cash, the Glid iOS app, currently available as a beta through TestFlight, and
@@ -120,12 +120,17 @@ usePageSeo('/privacy')
 
 					<h2 class="monospace opacity__50">006. Website and Contact Information</h2>
 					<p>
-						Website hosting and analytics services may process technical and usage information,
-						including your IP address, browser and device type, and pages visited. The website
-						uses Google Tag Manager to manage tracking tags. Depending on the tags enabled,
-						analytics services may use cookies or similar technologies. You can manage or block
-						cookies in your browser settings. This website tracking is separate from the app,
-						which has none.
+						Our hosting provider may process technical information, including your IP address,
+						to deliver and secure this website. Optional website analytics, managed through
+						Google Tag Manager, load only after you accept analytics cookies. They may process
+						your IP address, browser and device type, and pages visited. Declining or closing
+						the notice leaves optional tracking off. Use Cookies in the footer to change your
+						choice or withdraw consent at any time.
+					</p>
+					<p>
+						We store your cookie choice in local storage for six months. We also use local
+						storage to remember appearance preferences you choose. This website storage and
+						tracking are separate from the app, which has no analytics SDKs.
 					</p>
 					<p>
 						If you email us, we receive your email address and the information you include. We

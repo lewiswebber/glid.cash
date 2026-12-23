@@ -30,6 +30,7 @@
 	// Form feedback.
 	--success: #59c573;
 	--error: #de6c2f;
+	--plus-mark-size: 1.9vw;
 	--radius: .6vw;
 	// Large cards (Figma: 15px at 1665).
 	--radius-l: .9vw;
@@ -89,6 +90,8 @@ img, svg {
 
 @media (max-width: $break-s) {
 	:root {
+		--mobile-cookie-bar-height: 50px;
+		--plus-mark-size: 3vh;
 		--radius: 1svh;
 		--radius-l: 12px;
 		--edge: 10px;

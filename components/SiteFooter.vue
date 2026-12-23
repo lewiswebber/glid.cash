@@ -1,6 +1,7 @@
 <script setup>
 import { GITHUB_URL } from '~/assets/content/links'
 
+const { open: openCookiePreferences } = useCookieConsent()
 const { appearance, setAppearance } = useSiteAppearance()
 </script>
 
@@ -12,6 +13,7 @@ const { appearance, setAppearance } = useSiteAppearance()
 			<nav class="site-footer__links" aria-label="Footer">
 				<NuxtLink to="/screens" class="hover_effect"><span>Screens</span></NuxtLink>
 				<NuxtLink to="/privacy" class="hover_effect"><span>Privacy</span></NuxtLink>
+				<button type="button" class="site-footer__cookies hover_effect" @click="openCookiePreferences"><span>Cookies</span></button>
 				<NuxtLink to="/terms" class="hover_effect"><span>Terms</span></NuxtLink>
 				<a :href="GITHUB_URL" class="hover_effect" target="_blank" rel="noopener"><span>GitHub</span></a>
 			</nav>
@@ -47,6 +49,12 @@ const { appearance, setAppearance } = useSiteAppearance()
 		display: flex;
 		flex-wrap: wrap;
 		gap: 1.2em;
+	}
+
+	&__cookies {
+		border: 0; padding: 0; background: transparent; color: inherit; font: inherit; cursor: pointer;
+		text-transform: uppercase;
+		&:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 	}
 
 	&__appearance {

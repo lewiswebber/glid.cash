@@ -1,7 +1,7 @@
 import { siteUrl, seoPages, siteSchema, serializeSchema } from './utils/seo'
 
 const { title, description } = seoPages['/']
-// Match stud.house: production tracking by default, with an explicit override.
+// Tracking is available in production, but only loaded after explicit consent.
 const enableGtag = process.env.NUXT_PUBLIC_ENABLE_GTAG
 	? process.env.NUXT_PUBLIC_ENABLE_GTAG === 'true'
 	: process.env.NODE_ENV === 'production'
@@ -22,7 +22,8 @@ export default defineNuxtConfig({
 		notionToken: '',
 		notionDatabaseId: '',
 		public: {
-			siteUrl
+			siteUrl,
+			enableGtag
 		}
 	},
 	app: {
@@ -121,16 +122,7 @@ export default defineNuxtConfig({
 					tagPriority: 'critical',
 					innerHTML: "try{var mode=localStorage.getItem('glid-site-appearance');document.documentElement.dataset.appearance=['light','dark'].includes(mode)?mode:'auto'}catch(e){}"
 				},
-				...(enableGtag ? [{
-					key: 'google-tag-init',
-					tagPriority: 10,
-					innerHTML: "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());"
-				}, {
-					key: 'google-tag-loader',
-					tagPriority: 11,
-					async: true,
-					src: 'https://www.googletagmanager.com/gtm.js?id=GTM-NLQTRHVK'
-				}] : []),
+
 				{
 					key: 'site-schema',
 					type: 'application/ld+json',
