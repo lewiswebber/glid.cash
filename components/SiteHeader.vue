@@ -4,9 +4,15 @@ import { TESTFLIGHT_URL } from '~/assets/content/links'
 const route = useRoute()
 const { $lenis, $initHomeAnimations } = useNuxtApp()
 const header = ref(null)
+const { resolvedAppearance, toggleAppearance } = useSiteAppearance()
+// The appearance is only known in the browser, so the pressed state waits for mount (the icon is CSS).
+const mounted = ref(false)
 let cleanupAnimations
 
-onMounted(() => { cleanupAnimations = $initHomeAnimations?.(header.value) })
+onMounted(() => {
+	mounted.value = true
+	cleanupAnimations = $initHomeAnimations?.(header.value)
+})
 onBeforeUnmount(() => cleanupAnimations?.())
 
 const links = [
@@ -39,12 +45,28 @@ function scrollHome(event) {
 				<img src="/logo.svg" width="159" height="72" alt="Glid">
 			</NuxtLink>
 			<div class="site-header__links">
-				<NuxtLink v-for="link in links" :key="link.to" :to="link.to" class="hover_effect"><span>{{ link.label }}</span></NuxtLink>
+				<NuxtLink v-for="link in links" :key="link.to" :to="link.to" class="hover_effect" :class="{ 'site-header__desktop-link': link.to === '/security' }"><span>{{ link.label }}</span></NuxtLink>
 				<a :href="TESTFLIGHT_URL" class="site-header__testflight" target="_blank" rel="noopener">TestFlight</a>
 			</div>
 		</nav>
 		<div class="site-header__actions">
 			<CookieNotice />
+			<button
+				type="button"
+				class="site-header__appearance site-header__pill"
+				aria-label="Dark mode"
+				:aria-pressed="mounted ? resolvedAppearance === 'dark' : undefined"
+				@click="toggleAppearance"
+			>
+				<!-- Shows the current appearance: sun in light mode, moon in dark. -->
+				<svg class="site-header__sun" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+					<circle cx="12" cy="12" r="4.25" />
+					<path d="M12 2.5v2.25M12 19.25v2.25M2.5 12h2.25M19.25 12h2.25M5.28 5.28l1.6 1.6M17.12 17.12l1.6 1.6M5.28 18.72l1.6-1.6M17.12 6.88l1.6-1.6" />
+				</svg>
+				<svg class="site-header__moon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+					<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+				</svg>
+			</button>
 			<a :href="TESTFLIGHT_URL" class="site-header__cta site-header__pill hover_effect" target="_blank" rel="noopener">
 				<span>TestFlight</span>
 				<img src="/img/arrow_ne.svg" width="24" height="24" alt="" aria-hidden="true">
@@ -115,8 +137,33 @@ function scrollHome(event) {
 		justify-self: end;
 		display: flex;
 		align-items: center;
-		gap: calc(var(--edge) / 2);
+		gap: calc(var(--edge) / 4);
 	}
+
+	// A square pill; the icon comes from the appearance tokens, so it's right before hydration.
+	&__appearance {
+		justify-content: center;
+		width: var(--header-pill-height);
+		padding: 0;
+		border: 0;
+		color: inherit;
+		cursor: pointer;
+
+		svg {
+			width: 40%;
+			height: auto;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 1.5;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+
+		&:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+	}
+
+	&__sun { display: var(--appearance-sun); }
+	&__moon { display: var(--appearance-moon); }
 
 	&__cta {
 		gap: .75em;
@@ -125,10 +172,12 @@ function scrollHome(event) {
 		img { width: 1.25em; height: 1.25em; }
 	}
 
-	/* Mobile: one full-width pill, with TestFlight as the last link. */
+	/* Mobile: one wide pill, with TestFlight as the last link, and the appearance square beside it.
+	(The cookie notice is fixed to the bottom there.) */
 	@media (max-width: $break-s) {
 		top: calc(var(--edge) + env(safe-area-inset-top));
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: calc(var(--edge) / 2);
 
 		&__pill {
 			height: var(--header-pill-height);
@@ -142,14 +191,14 @@ function scrollHome(event) {
 			min-width: 0;
 		}
 
-		&__actions {
-			grid-column: 1;
-			width: 100%;
-		}
-
 		&__cta { display: none; }
 
+		&__appearance { padding: 0; }
+
 		&__testflight { display: inline; }
+
+		// No room beside the appearance square; Security is in the footer on mobile.
+		&__desktop-link { display: none; }
 
 		&__logo img {
 			width: clamp(42px, 13vw, 54px);
@@ -159,7 +208,7 @@ function scrollHome(event) {
 			gap: clamp(8px, 2.8vw, 18px);
 			padding-left: 10px;
 			justify-content: flex-end;
-			font-size: clamp(9.5px, 2.95vw, 12px); // four links must fit from 320px up
+			font-size: clamp(9.5px, 2.95vw, 12px); // three links must fit beside the square from 320px up
 		}
 	}
 }
