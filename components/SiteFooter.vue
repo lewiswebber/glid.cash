@@ -41,18 +41,28 @@ const { open: openCookiePreferences } = useCookieConsent()
 		border-top: 1px solid rgb(var(--foreground-rgb) / 20%);
 	}
 
-	// Copyright on the left, links together on the right (same spacing as the nav links).
+	// Copyright on the left, links together on the right (same spacing as the nav links). The
+	// spacing is each link's padding, not a gap, so it's all tappable; negative margins keep the
+	// text where a gap would put it, wrapped lines included.
 	&__links {
+		--link-gap: 1.2em;
+		--tap: 12px;
 		display: flex;
 		flex-wrap: wrap;
-		gap: 1.2em;
+		margin: calc(var(--link-gap) / -2);
+
+		> * {
+			display: block;
+			margin-block: calc(var(--link-gap) / 2 - var(--tap));
+			padding: var(--tap) calc(var(--link-gap) / 2);
+		}
 	}
 
 	// Security is in the header on desktop only.
 	&__mobile-link { display: none; }
 
 	&__cookies {
-		border: 0; padding: 0; background: transparent; color: inherit; font: inherit; cursor: pointer;
+		border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer;
 		text-transform: uppercase;
 		&:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 	}
@@ -61,7 +71,7 @@ const { open: openCookiePreferences } = useCookieConsent()
 		padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
 		border-top: 1px solid rgb(var(--foreground-rgb) / 20%);
 
-		&__mobile-link { display: inline; }
+		&__mobile-link { display: block; }
 
 		.layout__third {
 			display: none;

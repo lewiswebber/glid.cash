@@ -109,9 +109,14 @@ function scrollHome(event) {
 		min-width: 29.27vw;
 	}
 
+	// Tap targets fill the pill's height; the logo's also reaches into the pill's left padding.
 	&__logo {
-		display: block;
+		display: flex;
+		align-items: center;
 		flex-shrink: 0;
+		align-self: stretch;
+		margin-left: -1.92vw;
+		padding-left: 1.92vw;
 
 		img {
 			display: block;
@@ -120,13 +125,23 @@ function scrollHome(event) {
 		}
 	}
 
+	// The space between links is each link's padding (half either side), not a gap, so the whole
+	// space is tappable; negative margins keep the text where a gap would put it.
 	&__links {
+		--link-gap: 1.2em;
 		display: flex;
 		flex: 1;
+		align-self: stretch;
 		justify-content: center;
-		gap: 1.2em;
+		margin: 0 calc(var(--link-gap) / -2);
 		padding-left: 1.92vw;
 		white-space: nowrap;
+
+		> :where(a) {
+			display: flex;
+			align-items: center;
+			padding: 0 calc(var(--link-gap) / 2);
+		}
 	}
 
 	/* Mobile only; desktop has the separate pill. */
@@ -195,17 +210,20 @@ function scrollHome(event) {
 
 		&__appearance { padding: 0; }
 
-		&__testflight { display: inline; }
+		&__testflight { display: flex; }
 
 		// No room beside the appearance square; Security is in the footer on mobile.
 		&__desktop-link { display: none; }
 
-		&__logo img {
-			width: clamp(42px, 13vw, 54px);
+		&__logo {
+			margin-left: -14px;
+			padding-left: 14px;
+
+			img { width: clamp(42px, 13vw, 54px); }
 		}
 
 		&__links {
-			gap: clamp(8px, 2.8vw, 18px);
+			--link-gap: clamp(8px, 2.8vw, 18px);
 			padding-left: 10px;
 			justify-content: flex-end;
 			font-size: clamp(9.5px, 2.95vw, 12px); // three links must fit beside the square from 320px up
