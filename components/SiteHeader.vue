@@ -58,7 +58,7 @@ function scrollHome(event) {
 
 /* Desktop sizes from the Figma 1665 frame, in vw. */
 .site-header {
-	--header-pill-height: max(4.08vw, 44px);
+	--header-pill-height: var(--nav-height);
 	position: fixed;
 	z-index: 11;
 	right: var(--edge);
@@ -127,7 +127,6 @@ function scrollHome(event) {
 
 	/* Mobile: one full-width pill, with TestFlight as the last link. */
 	@media (max-width: $break-s) {
-		--header-pill-height: 50px;
 		top: calc(var(--edge) + env(safe-area-inset-top));
 		grid-template-columns: 1fr;
 

@@ -9,11 +9,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "check:seo": "node scripts/check-seo.mjs",
-    "postinstall": "nuxt prepare",
-    "build:preview-engine": "node scripts/build-preview-engine.mjs",
-    "predev": "npm run build:preview-engine",
-    "prebuild": "npm run build:preview-engine",
-    "pregenerate": "npm run build:preview-engine"
+    "postinstall": "nuxt prepare"
   },
   "dependencies": {
     "@nuxt/fonts": "^0.11.4",
@@ -26,8 +22,6 @@
   },
   "devDependencies": {
     "@types/three": "^0.187.0",
-    "sass": "^1.107.1",
-    "vite": "8.3.5",
-    "@vitejs/plugin-vue": "6.0.10"
+    "sass": "^1.107.1"
   }
 }

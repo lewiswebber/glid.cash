@@ -1,6 +1,6 @@
 <script setup>
 /*
-A pinned, scroll-driven slideshow: the homepage's Design section, and each group on Features.
+A pinned, scroll-driven slideshow: each group on Features.
 contents: { subtitle, slides: [{ title, paragraphs, note?, image, video?, alt, theme, appearance? }] }
 With a video, the image is its poster.
 */
@@ -323,10 +323,9 @@ Desktop sizes from the Figma 1665 frame, in vw.
 
 	&__media,
 	&__card {
-		--primarycolor: #fff;
+		--primarycolor: rgb(var(--slideshow-text));
 		--grey: #bababa;
-		--card: #282828;
-		color: #fff;
+		color: rgb(var(--slideshow-text));
 		border-radius: var(--radius-l);
 	}
 
@@ -406,7 +405,7 @@ Desktop sizes from the Figma 1665 frame, in vw.
 		grid-row: 1;
 		min-height: 0;
 		padding: 2vw 4.4vw 3.1vw;
-		background: var(--card);
+		background: var(--slideshow-card);
 	}
 
 	&__label {
@@ -456,7 +455,7 @@ Desktop sizes from the Figma 1665 frame, in vw.
 		font-size: inherit;
 	}
 
-	// Figma: "01 —— 04" along the card bottom; white 30% track, white fill.
+	// Figma: "01 —— 04" along the card bottom; a 30% track and a solid fill, in the text colour.
 	&__progress {
 		display: flex;
 		align-items: center;
@@ -479,13 +478,13 @@ Desktop sizes from the Figma 1665 frame, in vw.
 		flex: 1;
 		height: 1px;
 		overflow: hidden;
-		background: rgb(255 255 255 / 30%);
+		background: rgb(var(--slideshow-text) / 30%);
 	}
 
 	&__bar-fill {
 		position: absolute;
 		inset: 0;
-		background: #fff;
+		background: rgb(var(--slideshow-text));
 		transform: scaleX(calc(var(--s) / max(1, var(--count) - 1)));
 		transform-origin: left;
 	}

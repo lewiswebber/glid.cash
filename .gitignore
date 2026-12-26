@@ -38,5 +38,3 @@ CLAUDE.local.md
 # Local Twibbit documents
 /twibbit/
 
-# Standalone preview tool build (generated before dev/build/generate)
-/public/preview-engine/

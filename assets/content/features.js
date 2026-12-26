@@ -10,7 +10,8 @@ export const featureGroups = [
         "paragraphs": [
           "Open Glid and you see your balance, your latest payments and the actions you came for. Nothing flashes. Nothing is competing for your attention. Pull down to refresh, and a soft glow and ripple tell you it is listening."
         ],
-        "image": "/img/screens/home-01-wallet-home-dark.jpg",
+        "image": "/img/features/home.jpg",
+        "video": "/img/features/home.mp4",
         "alt": "The wallet: balance, Send and Receive, and the latest transactions.",
         "theme": "sunset"
       },
@@ -49,26 +50,21 @@ export const featureGroups = [
           "Paste an address, scan a QR code or choose a contact. Enter an amount, review the address, network fee and total, then slide to send. Approve each payment with Face ID, Touch ID or your PIN.",
           "Sending everything? Max accounts for the network fee before you confirm."
         ],
-        "image": "/img/screens/send-04-amount-entered-dark.jpg",
+        "image": "/img/features/send.jpg",
+        "video": "/img/features/send.mp4",
+        // "image": "/img/screens/send-04-amount-entered-dark.jpg",
         "alt": "The review shows the contact's name, with the address under it.",
-        "theme": "sky"
+        "theme": "sunset"
       },
       {
         "title": "Getting paid.",
         "paragraphs": [
           "Receive shows your address and a QR code, ready to scan or copy. When a payment is on its way, it appears in your history straight away, marked pending, and settles once it is confirmed. Your address updates after it has been used, and older addresses keep working, so nobody is ever stranded."
         ],
-        "image": "/img/screens/receive-01-receive-dark.jpg",
+        "image": "/img/features/receive.jpg",
+        "video": "/img/features/receive.mp4",
+        // "image": "/img/screens/receive-01-receive-dark.jpg",
         "alt": "Share or copy the address.",
-        "theme": "sunset"
-      },
-      {
-        "title": "Your currency first.",
-        "paragraphs": [
-          "See amounts in dollars, euros, pounds, Canadian dollars, Swiss francs, Australian dollars or yen, with bitcoin a tap away. When you enter an amount, its equivalent in the other unit appears beneath it."
-        ],
-        "image": "/img/screens/manager-03-display-currency-dark.jpg",
-        "alt": "An amount.",
         "theme": "forest"
       },
       
@@ -82,6 +78,16 @@ export const featureGroups = [
         "alt": "Review: the fee and the total.",
         "theme": "sunset"
       },
+      {
+        "title": "Your currency first.",
+        "paragraphs": [
+          "See amounts in dollars, euros, pounds, Canadian dollars, Swiss francs, Australian dollars or yen, with bitcoin a tap away. When you enter an amount, its equivalent in the other unit appears beneath it."
+        ],
+        "image": "/img/screens/manager-03-display-currency-dark.jpg",
+        "alt": "An amount.",
+        "theme": "forest"
+      },
+      
       {
         "title": "Between your own wallets.",
         "paragraphs": [
@@ -137,6 +143,7 @@ export const featureGroups = [
         "alt": "Where from?",
         "theme": "sky"
       },
+      
       {
         "title": "A new phone, without the stress.",
         "paragraphs": [
@@ -145,6 +152,17 @@ export const featureGroups = [
         "image": "/img/screens/icloud-01-backup-on-dark.jpg",
         "alt": "The backup is on: when it was last made, and how to change its password.",
         "theme": "sunset"
+      },
+      {
+        "title": "Locked to you.",
+        "paragraphs": [
+          "Choose a PIN as you set up, and turn on Face ID or Touch ID if you like. Together they open Glid and approve every payment.",
+          "Your keys stay on your iPhone, in Apple’s secure Keychain, and never leave it unless you choose the encrypted iCloud backup. Decide how soon the app locks after you leave it, from immediately to 30 minutes."
+        ],
+        "image": "/img/features/security.jpg",
+        "video": "/img/features/security.mp4",
+        "alt": "Choosing and confirming a PIN during setup, then turning on Face ID.",
+        "theme": "sky"
       }
     ]
   },
@@ -160,7 +178,9 @@ export const featureGroups = [
           "Glid follows your light or dark appearance and supports your text size settings. Familiar controls and considered animations help everyday tasks feel at home on iPhone.",
           "The current beta runs on iOS 26 or later and is available through TestFlight."
         ],
-        "image": "/img/screens/theme-glow-sky-home-dark.jpg",
+        "image": "/img/features/theme.jpg",
+        "video": "/img/features/theme.mp4",
+        // "image": "/img/screens/theme-glow-sky-home-dark.jpg",
         "alt": "Contacts, display currency, PIN, Face ID, App Lock, and the wallets on this phone.",
         "theme": "sky"
       }

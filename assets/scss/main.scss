@@ -23,6 +23,9 @@
 	--accordion-blend: difference;
 	--accordion-layer: 2;
 	--accordion-icon-invert: 0;
+	// Slideshow text cards (homepage Design, Features): background, and text as RGB channels.
+	--slideshow-card: #282828;
+	--slideshow-text: 255 255 255;
 	--hero-top: #7c7c7c;
 	--hero-middle: #2b4e64;
 	--hero-bottom: #000;
@@ -31,11 +34,13 @@
 	--success: #59c573;
 	--error: #de6c2f;
 	--plus-mark-size: 1.9vw;
-	--radius: .6vw;
+	--radius: 1vw;
 	// Large cards (Figma: 15px at 1665).
-	--radius-l: .9vw;
+	--radius-l: 1.7vw;
 	// Outer inset shared by the fixed nav and plus marks (Figma: 31px at 1665).
 	--edge: 1.875vw;
+	// Fixed nav pill height: shared with things that line up with it (the homepage Design card).
+	--nav-height: max(4.08vw, 44px);
 }
 
 @mixin light-appearance {
@@ -51,6 +56,8 @@
 	--accordion-blend: normal;
 	--accordion-layer: 0;
 	--accordion-icon-invert: 1;
+	--slideshow-card: #bbb;
+	--slideshow-text: 0 0 0;
 	--success: #174f25;
 	--error: #762700;
 	color-scheme: light;
@@ -70,6 +77,8 @@ html, body {
 html {
 	color: var(--primarycolor);
 	height: 100svh;
+	// Lenis clips the page's overflow while the Design slideshow holds it; keep the scrollbar's space so nothing shifts.
+	scrollbar-gutter: stable;
 	// overflow: hidden;
 }
 
@@ -95,5 +104,6 @@ img, svg {
 		--radius: 1svh;
 		--radius-l: 12px;
 		--edge: 10px;
+		--nav-height: 50px;
 	}
 }

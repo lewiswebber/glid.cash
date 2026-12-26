@@ -133,8 +133,6 @@ export default defineNuxtConfig({
 	},
 	routeRules: {
 		'/faqs': { redirect: { to: '/support', statusCode: 301 } },
-		'/preview-engine': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
-		'/preview-engine/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
 		'/api/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } }
 	},
 	nitro: {
